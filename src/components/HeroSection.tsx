@@ -1,0 +1,314 @@
+import { useEffect, useState } from "react";
+import type { DotPalette, FrameStyle, GiftConfig, PortraitMode } from "../types/gift";
+import { compressImageFile } from "../utils/imageUtils";
+import { DottedPortraitCanvas } from "./DottedPortraitCanvas";
+
+interface HeroSectionProps {
+  config: GiftConfig;
+  gateOpened: boolean;
+  photoCount: number;
+  activePhotoIndex: number;
+  hasCustomPortraitReset: boolean;
+  onCelebrateFireworks: () => void;
+  onPortraitModeChange: (mode: PortraitMode) => void;
+  onPortraitPaletteChange: (palette: DotPalette) => void;
+  onDotLevelChange: (nextLevel: number) => void;
+  onFrameStyleCycle: (next: FrameStyle) => void;
+  onNextPhoto: () => void;
+  onAddAlternatePhotos: (dataUrls: string[]) => void;
+  onHerPhotoReset: () => void;
+  onMidnightReached: () => void;
+}
+
+function computeRemaining(targetIso: string) {
+  const target = new Date(targetIso || "2027-01-01T00:00").getTime();
+  const diff = target - Date.now();
+  if (Number.isNaN(target) || diff <= 0) {
+    return { done: true, days: 0, hours: 0, mins: 0, secs: 0 };
+  }
+  return {
+    done: false,
+    days: Math.floor(diff / (1000 * 60 * 60 * 24)),
+    hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
+    mins: Math.floor((diff / (1000 * 60)) % 60),
+    secs: Math.floor((diff / 1000) % 60)
+  };
+}
+
+export function HeroSection({
+  config,
+  gateOpened,
+  photoCount,
+  activePhotoIndex,
+  hasCustomPortraitReset,
+  onCelebrateFireworks,
+  onPortraitModeChange,
+  onPortraitPaletteChange,
+  onDotLevelChange,
+  onFrameStyleCycle,
+  onNextPhoto,
+  onAddAlternatePhotos,
+  onHerPhotoReset,
+  onMidnightReached
+}: HeroSectionProps) {
+  const [timeLeft, setTimeLeft] = useState(() => computeRemaining(config.targetDate));
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
+  const [midnightFired, setMidnightFired] = useState(false);
+  const [scatterNonce, setScatterNonce] = useState(0);
+
+  const cycleFrame = () => {
+    const order: FrameStyle[] = ["arch", "polaroid", "circle"];
+    const next = order[(order.indexOf(config.frameStyle) + 1) % order.length];
+    onFrameStyleCycle(next);
+  };
+
+  const handleLocalFilesChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files || []).filter((f) => f.type.startsWith("image/"));
+    e.target.value = "";
+    if (files.length === 0) return;
+    const urls: string[] = [];
+    for (const file of files.slice(0, 6)) {
+      urls.push(await compressImageFile(file, 1100, 0.86));
+    }
+    if (urls.length > 0) {
+      onAddAlternatePhotos(urls);
+    }
+  };
+
+  const dotLevel = config.dotted.dotLevel ?? 4;
+  const dotLabel =
+    dotLevel === 5
+      ? "Ultra"
+      : dotLevel === 4
+      ? "Crisp"
+      : dotLevel === 3
+      ? "Fine"
+      : dotLevel === 2
+      ? "Soft"
+      : "Dreamy";
+
+  // Reset trigger if user changes countdown target date in Studio
+  useEffect(() => {
+    setMidnightFired(false);
+  }, [config.targetDate]);
+
+  useEffect(() => {
+    const tick = () => {
+      const next = computeRemaining(config.targetDate);
+      setTimeLeft(next);
+      if (next.done && gateOpened && !midnightFired) {
+        setMidnightFired(true);
+        onMidnightReached();
+      }
+    };
+    tick();
+    const id = window.setInterval(tick, 1000);
+    return () => clearInterval(id);
+  }, [config.targetDate, gateOpened, midnightFired, onMidnightReached]);
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse") return;
+    const r = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    setTilt({ rx: -y * 9, ry: x * 9 });
+  };
+
+  const her = config.herName.trim() || "My Love";
+
+  return (
+    <section className="hero reveal visible">
+      <div className="hero-content">
+        <div className="hero-eyebrow">{config.heroEyebrow}</div>
+        <h1 className="hero-title">
+          Happy New Year,
+          <span className="her-name-highlight">{her}</span>
+        </h1>
+        <p className="hero-subtitle">{config.heroSubtitle}</p>
+
+        {config.design.sections.countdown && (
+          <div id="countdown-container">
+            {!timeLeft.done ? (
+              <div className="countdown-wrap">
+                <div className="time-box">
+                  <span className="time-val">{String(timeLeft.days).padStart(2, "0")}</span>
+                  <span className="time-lbl">Days</span>
+                </div>
+                <div className="time-box">
+                  <span className="time-val">{String(timeLeft.hours).padStart(2, "0")}</span>
+                  <span className="time-lbl">Hours</span>
+                </div>
+                <div className="time-box">
+                  <span className="time-val">{String(timeLeft.mins).padStart(2, "0")}</span>
+                  <span className="time-lbl">Minutes</span>
+                </div>
+                <div className="time-box">
+                  <span className="time-val">{String(timeLeft.secs).padStart(2, "0")}</span>
+                  <span className="time-lbl">Seconds</span>
+                </div>
+              </div>
+            ) : (
+              <div className="celebrate-banner">
+                🥂 Happy 2027 — Our New Chapter Begins!
+              </div>
+            )}
+          </div>
+        )}
+
+        <div className="hero-cta-row">
+          {config.design.sections.letter && (
+            <a href="#love-letter" className="btn-primary">
+              💌 Read My Letter
+            </a>
+          )}
+          <button type="button" className="btn-secondary" onClick={onCelebrateFireworks}>
+            ✨ Celebrate With Fireworks
+          </button>
+        </div>
+      </div>
+
+      {/* Featured Starlight Dotted Portrait Projection */}
+      <div className="portrait-stage">
+        <div className="portrait-halo" />
+        <div
+          className={`portrait-frame frame-${config.frameStyle}`}
+          style={{ transform: `rotateY(${tilt.ry}deg) rotateX(${tilt.rx}deg)` }}
+          onPointerMove={handlePointerMove}
+          onPointerLeave={() => setTilt({ rx: 0, ry: 0 })}
+        >
+          <div className="portrait-inner">
+            <DottedPortraitCanvas
+              imageSrc={config.heroPhoto}
+              herName={her}
+              photoFocus={config.photoFocus}
+              dotted={config.dotted}
+              scatterNonce={scatterNonce}
+            />
+          </div>
+          <div className="portrait-mode-bar">
+            <button
+              type="button"
+              className={config.dotted.mode === "dotted" ? "active" : ""}
+              onClick={() => onPortraitModeChange("dotted")}
+              title="Pure Starlight Dot Projection"
+            >
+              ✨ Dots
+            </button>
+            <button
+              type="button"
+              className={config.dotted.mode === "blend" ? "active" : ""}
+              onClick={() => onPortraitModeChange("blend")}
+              title="Dreamy Photo + Starlight Blend"
+            >
+              🌓 Blend
+            </button>
+            <button
+              type="button"
+              className={config.dotted.mode === "photo" ? "active" : ""}
+              onClick={() => onPortraitModeChange("photo")}
+              title="Original Photo"
+            >
+              📸 Photo
+            </button>
+            <button
+              type="button"
+              className={config.dotted.mode === "moon" ? "active" : ""}
+              onClick={() => onPortraitModeChange("moon")}
+              title="Moon of My Heart"
+            >
+              🌙 Moon
+            </button>
+          </div>
+        </div>
+        <div className="portrait-caption">{config.portraitCaption}</div>
+
+        {/* Her-Side Interactive Photo Controls Beneath Frame */}
+        <div className="portrait-her-bar" aria-label="Customize Portrait Look">
+          <div className="her-bar-group">
+            <button
+              type="button"
+              className={`her-pill ${config.dotted.palette === "starlight-gold" ? "active" : ""}`}
+              onClick={() => onPortraitPaletteChange("starlight-gold")}
+            >
+              🌟 Gold
+            </button>
+            <button
+              type="button"
+              className={`her-pill ${config.dotted.palette === "rose-constellation" ? "active" : ""}`}
+              onClick={() => onPortraitPaletteChange("rose-constellation")}
+            >
+              🌸 Rose
+            </button>
+            <button
+              type="button"
+              className={`her-pill ${config.dotted.palette === "true-color-glow" ? "active" : ""}`}
+              onClick={() => onPortraitPaletteChange("true-color-glow")}
+            >
+              🎨 True Color
+            </button>
+          </div>
+          <div className="her-bar-group">
+            <div className="her-dot-stepper" title="Adjust number of dots">
+              <button
+                type="button"
+                className="her-step-btn"
+                disabled={dotLevel <= 1}
+                onClick={() => onDotLevelChange(Math.max(1, dotLevel - 1))}
+                aria-label="Decrease dots"
+              >
+                −
+              </button>
+              <span className="her-step-label">Dots: {dotLabel}</span>
+              <button
+                type="button"
+                className="her-step-btn"
+                disabled={dotLevel >= 5}
+                onClick={() => onDotLevelChange(Math.min(5, dotLevel + 1))}
+                aria-label="Increase dots"
+              >
+                +
+              </button>
+            </div>
+            <button type="button" className="her-pill" onClick={() => setScatterNonce((n) => n + 1)}>
+              💫 Sparkle
+            </button>
+            <button type="button" className="her-pill" onClick={cycleFrame}>
+              🖼️ {config.frameStyle}
+            </button>
+          </div>
+          <div className="her-bar-group">
+            {photoCount > 1 && (
+              <button
+                type="button"
+                className="her-pill active"
+                onClick={onNextPhoto}
+                title="Switch between alternate photos"
+              >
+                🔄 Switch Pic ({activePhotoIndex + 1}/{photoCount})
+              </button>
+            )}
+            <label className="her-pill her-upload-pill" title="Add alternate photos to switch between">
+              <input
+                type="file"
+                accept="image/*"
+                multiple
+                onChange={(e) => void handleLocalFilesChange(e)}
+              />
+              ➕ Add Alt Photos
+            </label>
+            {hasCustomPortraitReset && (
+              <button
+                type="button"
+                className="her-pill"
+                onClick={onHerPhotoReset}
+                title="Restore original photo"
+              >
+                ↺ Reset
+              </button>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
