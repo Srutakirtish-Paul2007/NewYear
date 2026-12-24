@@ -4,6 +4,7 @@ import { viteSingleFile } from "vite-plugin-singlefile";
 
 export default defineConfig({
   plugins: [react(), viteSingleFile()],
+  base: "/NewYear/",
   build: {
     assetsInlineLimit: 512 * 1024
   },
