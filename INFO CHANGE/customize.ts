@@ -149,7 +149,7 @@ export const SITE_CONFIG: GiftConfig = {
   // 6. YOUR LOVE LETTER
   letterHeading: "Before the Clock Strikes Twelve",
   letterBody:
-    "As this year gently closes and a brand new one begins, Babu, I just wanted you to pause for a moment and see yourself the way I see you — radiant, kind, and effortlessly the best part of my every day.\n\nThank you for every smile you gave me when I needed it most, for every small moment that turned into my favorite memory, and for making my world feel softer and brighter just by being in it. It is because you are there in my life, Babu, that my whole world feels enlightened and alive again.\n\nIn 2027, my biggest wish is simple: more time with you, more adventures together, and a thousand more reasons to make you feel as loved as you make me feel, Babu.",
+    "As this year gently closes and a brand new one begins, I just wanted you to pause for a moment and see yourself the way I see you — radiant, kind, and effortlessly the best part of my every day.\n\nThank you for every smile you gave me when I needed it most, for every small moment that turned into my favorite memory, and for making my world feel softer and brighter just by being in it. It is simply because you are in my life that my whole world feels enlightened and alive again.\n\nIn 2027, my biggest wish is simple: more time with you, more adventures together, and a thousand more reasons to make you feel just as loved as you make me feel.",
   letterClosing: "Always & forever yours,",
 
   // 7. INTERACTIVE KEEPSAKE CARDS (TAP TO REVEAL)

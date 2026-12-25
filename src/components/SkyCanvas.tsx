@@ -301,7 +301,7 @@ export const SkyCanvas = forwardRef<SkyCanvasHandle, SkyCanvasProps>(function Sk
         }, i * 170);
       }
 
-      // 2. Hero center "Happy New Year Babu 2027" helium balloon rising like the hero lantern
+      // 2. Hero center "Happy New Year My Love 2027" helium balloon rising like the hero lantern
       balloonsRef.current.push({
         x: w * 0.5,
         y: h + 85,
@@ -315,13 +315,13 @@ export const SkyCanvas = forwardRef<SkyCanvasHandle, SkyCanvasProps>(function Sk
         colorEdge: "rgba(182, 118, 38, 0.96)",
         glowColor: "rgba(255, 226, 155, 0.58)",
         line1: "Happy New Year",
-        line2: "Babu ♥",
+        line2: "My Love ♥",
         line3: "2027"
       });
 
       // 3. Flanking medium celebratory helium balloons
       const flankers: Array<{ xr: number; delay: number; line1?: string; line2?: string }> = [
-        { xr: 0.2, delay: 220, line1: "Babu ♥", line2: "2027" },
+        { xr: 0.2, delay: 220, line1: "My Love ♥", line2: "2027" },
         { xr: 0.8, delay: 360, line1: "Happy", line2: "New Year" },
         { xr: 0.34, delay: 620 },
         { xr: 0.66, delay: 760 }
@@ -741,7 +741,7 @@ export const SkyCanvas = forwardRef<SkyCanvasHandle, SkyCanvasProps>(function Sk
         ctx.closePath();
         ctx.fill();
 
-        // Festive "Happy New Year Babu" text on hero/accent balloons
+        // Festive "Happy New Year" text on hero/accent balloons
         if (b.line1) {
           ctx.fillStyle = "#3f1706";
           ctx.textAlign = "center";
