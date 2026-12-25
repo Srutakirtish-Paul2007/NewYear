@@ -9,6 +9,11 @@ interface HeroSectionProps {
   photoCount: number;
   activePhotoIndex: number;
   hasCustomPortraitReset: boolean;
+  testTargetMs: number | null;
+  testNonce: number;
+  onSetTestSeconds: (seconds: number) => void;
+  onSetTestDateIso: (isoLocal: string) => void;
+  onResetTestTime: () => void;
   onCelebrateFireworks: () => void;
   onPortraitModeChange: (mode: PortraitMode) => void;
   onPortraitPaletteChange: (palette: DotPalette) => void;
@@ -19,8 +24,9 @@ interface HeroSectionProps {
   onMidnightReached: () => void;
 }
 
-function computeRemaining(targetIso: string) {
-  const target = new Date(targetIso || "2027-01-01T00:00").getTime();
+function computeRemaining(targetIso: string, overrideMs: number | null = null) {
+  const target =
+    overrideMs !== null ? overrideMs : new Date(targetIso || "2027-01-01T00:00").getTime();
   const diff = target - Date.now();
   if (Number.isNaN(target) || diff <= 0) {
     return { done: true, days: 0, hours: 0, mins: 0, secs: 0 };
@@ -34,12 +40,23 @@ function computeRemaining(targetIso: string) {
   };
 }
 
+function toLocalDateTimeInputValue(ms: number): string {
+  const d = new Date(ms);
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+
 export function HeroSection({
   config,
   gateOpened,
   photoCount,
   activePhotoIndex,
   hasCustomPortraitReset,
+  testTargetMs,
+  testNonce,
+  onSetTestSeconds,
+  onSetTestDateIso,
+  onResetTestTime,
   onCelebrateFireworks,
   onPortraitModeChange,
   onPortraitPaletteChange,
@@ -49,10 +66,13 @@ export function HeroSection({
   onHerPhotoReset,
   onMidnightReached
 }: HeroSectionProps) {
-  const [timeLeft, setTimeLeft] = useState(() => computeRemaining(config.targetDate));
+  const [timeLeft, setTimeLeft] = useState(() => computeRemaining(config.targetDate, testTargetMs));
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
   const [midnightFired, setMidnightFired] = useState(false);
   const [scatterNonce, setScatterNonce] = useState(0);
+  const [customTimeInput, setCustomTimeInput] = useState(() =>
+    toLocalDateTimeInputValue(Date.now() + 60_000)
+  );
 
   const handleLocalFilesChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(e.target.files || []).filter((f) => f.type.startsWith("image/"));
@@ -79,14 +99,14 @@ export function HeroSection({
       ? "Soft"
       : "Dreamy";
 
-  // Reset trigger if user changes countdown target date in Studio
+  // Reset celebration trigger whenever target date or trial test changes
   useEffect(() => {
     setMidnightFired(false);
-  }, [config.targetDate]);
+  }, [config.targetDate, testTargetMs, testNonce]);
 
   useEffect(() => {
     const tick = () => {
-      const next = computeRemaining(config.targetDate);
+      const next = computeRemaining(config.targetDate, testTargetMs);
       setTimeLeft(next);
       if (next.done && gateOpened && !midnightFired) {
         setMidnightFired(true);
@@ -94,9 +114,9 @@ export function HeroSection({
       }
     };
     tick();
-    const id = window.setInterval(tick, 1000);
+    const id = window.setInterval(tick, 250);
     return () => clearInterval(id);
-  }, [config.targetDate, gateOpened, midnightFired, onMidnightReached]);
+  }, [config.targetDate, testTargetMs, testNonce, gateOpened, midnightFired, onMidnightReached]);
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.pointerType !== "mouse") return;
@@ -144,6 +164,45 @@ export function HeroSection({
                 🥂 Happy 2027 — Our New Chapter Begins!
               </div>
             )}
+
+            <div className="countdown-test-bar" aria-label="Countdown trial test controls">
+              <button
+                type="button"
+                className="test-pill-btn"
+                onClick={() => onSetTestSeconds(5)}
+                title="Run a 5-second trial countdown to 0"
+              >
+                ⏱️ Test 5s
+              </button>
+              <input
+                type="datetime-local"
+                className="test-datetime-input"
+                value={customTimeInput}
+                onChange={(e) => setCustomTimeInput(e.target.value)}
+                aria-label="Test target date and time"
+              />
+              <button
+                type="button"
+                className="test-pill-btn"
+                onClick={() => {
+                  if (customTimeInput) onSetTestDateIso(customTimeInput);
+                }}
+                title="Apply custom test time"
+              >
+                Set Time
+              </button>
+              <button
+                type="button"
+                className={`test-pill-btn ${testTargetMs !== null ? "active" : ""}`}
+                onClick={() => {
+                  setCustomTimeInput(toLocalDateTimeInputValue(Date.now() + 60_000));
+                  onResetTestTime();
+                }}
+                title="Reset back to current real-time 2027 countdown"
+              >
+                ↺ Reset
+              </button>
+            </div>
           </div>
         )}
 

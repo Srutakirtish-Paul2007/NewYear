@@ -7,6 +7,7 @@ export interface SkyCanvasHandle {
   launchGrandShow: () => void;
   spawnMiniBurst: (x: number, y: number) => void;
   releaseLantern: (wishText?: string) => void;
+  releaseNewYearBalloons: () => void;
 }
 
 interface SkyCanvasProps {
@@ -66,6 +67,22 @@ interface Lantern {
   message?: string;
 }
 
+interface HeliumBalloon {
+  x: number;
+  y: number;
+  vy: number;
+  swayPhase: number;
+  swayAmp: number;
+  scale: number;
+  tier: "small" | "middle" | "hero";
+  colorTop: string;
+  colorMid: string;
+  colorEdge: string;
+  glowColor: string;
+  line1?: string;
+  line2?: string;
+}
+
 interface Petal {
   x: number;
   y: number;
@@ -88,6 +105,7 @@ export const SkyCanvas = forwardRef<SkyCanvasHandle, SkyCanvasProps>(function Sk
   const rocketsRef = useRef<Rocket[]>([]);
   const particlesRef = useRef<Particle[]>([]);
   const lanternsRef = useRef<Lantern[]>([]);
+  const balloonsRef = useRef<HeliumBalloon[]>([]);
 
   const getPalette = () => {
     const { theme: t, fireworkMode: fm, customAccent: a1, customAccent2: a2 } = propsRef.current;
@@ -239,6 +257,89 @@ export const SkyCanvas = forwardRef<SkyCanvasHandle, SkyCanvasProps>(function Sk
             tier: "big"
           });
         }, idx * 240);
+      });
+    },
+    releaseNewYearBalloons() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const balloonThemes = [
+        {
+          colorTop: "rgba(255, 244, 210, 0.96)",
+          colorMid: "rgba(244, 200, 112, 0.92)",
+          colorEdge: "rgba(186, 128, 38, 0.95)",
+          glowColor: "rgba(244, 208, 139, 0.45)"
+        },
+        {
+          colorTop: "rgba(255, 232, 242, 0.96)",
+          colorMid: "rgba(242, 146, 178, 0.92)",
+          colorEdge: "rgba(184, 72, 118, 0.95)",
+          glowColor: "rgba(242, 167, 184, 0.44)"
+        },
+        {
+          colorTop: "rgba(242, 235, 255, 0.96)",
+          colorMid: "rgba(190, 162, 248, 0.92)",
+          colorEdge: "rgba(118, 86, 186, 0.95)",
+          glowColor: "rgba(195, 166, 255, 0.42)"
+        }
+      ];
+
+      // 1. Small distant helium balloons drifting upward like lanterns
+      for (let i = 0; i < 6; i++) {
+        const pal = balloonThemes[i % balloonThemes.length];
+        window.setTimeout(() => {
+          balloonsRef.current.push({
+            x: w * (0.1 + Math.random() * 0.8),
+            y: h + 30 + Math.random() * 40,
+            vy: -(0.58 + Math.random() * 0.24),
+            swayPhase: Math.random() * Math.PI * 2,
+            swayAmp: 9,
+            scale: 0.48 + Math.random() * 0.16,
+            tier: "small",
+            ...pal
+          });
+        }, i * 170);
+      }
+
+      // 2. Hero center "Happy New Year 2027" helium balloon rising like the hero lantern
+      balloonsRef.current.push({
+        x: w * 0.5,
+        y: h + 85,
+        vy: -0.82,
+        swayPhase: 0,
+        swayAmp: 12,
+        scale: w < 520 ? 1.25 : 1.58,
+        tier: "hero",
+        colorTop: "rgba(255, 247, 224, 0.98)",
+        colorMid: "rgba(246, 198, 118, 0.94)",
+        colorEdge: "rgba(182, 118, 38, 0.96)",
+        glowColor: "rgba(255, 226, 155, 0.58)",
+        line1: "Happy New Year",
+        line2: "2027 ♥"
+      });
+
+      // 3. Flanking medium celebratory helium balloons
+      const flankers: Array<{ xr: number; delay: number; line1?: string; line2?: string }> = [
+        { xr: 0.2, delay: 220, line1: "2027", line2: "✨" },
+        { xr: 0.8, delay: 360, line1: "Happy", line2: "2027" },
+        { xr: 0.34, delay: 620 },
+        { xr: 0.66, delay: 760 }
+      ];
+      flankers.forEach((f, idx) => {
+        const pal = balloonThemes[(idx + 1) % balloonThemes.length];
+        window.setTimeout(() => {
+          balloonsRef.current.push({
+            x: w * f.xr,
+            y: h + 95,
+            vy: -(0.96 + Math.random() * 0.22),
+            swayPhase: Math.random() * Math.PI * 2,
+            swayAmp: 15,
+            scale: w < 520 ? 0.92 : 1.15,
+            tier: f.line1 ? "hero" : "middle",
+            ...pal,
+            line1: f.line1,
+            line2: f.line2
+          });
+        }, f.delay);
       });
     }
   }));
@@ -552,6 +653,110 @@ export const SkyCanvas = forwardRef<SkyCanvasHandle, SkyCanvasProps>(function Sk
         ctx.restore();
 
         if (l.y < -50) lanterns.splice(i, 1);
+      }
+      ctx.globalAlpha = 1;
+
+      // Helium-Gas "Happy New Year 2027" Balloons (lantern-style rising & swaying motion)
+      const balloons = balloonsRef.current;
+      balloons.sort((a, b) => a.scale - b.scale);
+      for (let i = balloons.length - 1; i >= 0; i--) {
+        const b = balloons[i];
+        b.y += b.vy;
+        b.swayPhase += 0.024;
+        const drawX = b.x + Math.sin(b.swayPhase) * b.swayAmp;
+
+        ctx.save();
+        ctx.translate(drawX, b.y);
+        ctx.scale(b.scale, b.scale);
+
+        const topFade = b.y < 150 ? Math.max(0, (b.y + 40) / 190) : 1;
+        const baseAlpha = (b.tier === "small" ? 0.74 : 0.97) * topFade;
+        ctx.globalAlpha = baseAlpha;
+
+        const isLabeled = Boolean(b.line1);
+        const rx = isLabeled ? 46 : 26;
+        const ry = isLabeled ? 54 : 32;
+
+        // Soft helium aura
+        const auraR = isLabeled ? 92 : 52;
+        const auraGrad = ctx.createRadialGradient(0, -4, 4, 0, -4, auraR);
+        auraGrad.addColorStop(0, b.glowColor);
+        auraGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
+        ctx.fillStyle = auraGrad;
+        ctx.beginPath();
+        ctx.arc(0, -4, auraR, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Gently swaying curling helium ribbon string
+        const swayOffset = Math.sin(b.swayPhase * 1.3) * 11;
+        ctx.strokeStyle = "rgba(255, 240, 210, 0.7)";
+        ctx.lineWidth = 1.25;
+        ctx.beginPath();
+        ctx.moveTo(0, ry + 5);
+        ctx.bezierCurveTo(
+          swayOffset,
+          ry + 24,
+          -swayOffset * 0.85,
+          ry + 44,
+          swayOffset * 0.45,
+          ry + 68
+        );
+        ctx.stroke();
+
+        // Glossy teardrop helium balloon silhouette
+        const bodyGrad = ctx.createRadialGradient(-rx * 0.34, -ry * 0.36, 3, 0, 0, ry * 1.15);
+        bodyGrad.addColorStop(0, b.colorTop);
+        bodyGrad.addColorStop(0.5, b.colorMid);
+        bodyGrad.addColorStop(1, b.colorEdge);
+        ctx.fillStyle = bodyGrad;
+        ctx.strokeStyle = "rgba(255, 250, 235, 0.42)";
+        ctx.lineWidth = 1;
+
+        ctx.beginPath();
+        ctx.moveTo(0, -ry);
+        ctx.bezierCurveTo(rx * 1.12, -ry, rx * 1.1, ry * 0.25, 0, ry);
+        ctx.bezierCurveTo(-rx * 1.1, ry * 0.25, -rx * 1.12, -ry, 0, -ry);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Specular helium shine crescent on upper-left cheek
+        ctx.save();
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.65)";
+        ctx.lineWidth = isLabeled ? 3.2 : 2.1;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.arc(-rx * 0.32, -ry * 0.24, rx * 0.46, Math.PI * 1.08, Math.PI * 1.46);
+        ctx.stroke();
+        ctx.restore();
+
+        // Tied helium knot at the bottom
+        ctx.fillStyle = b.colorEdge;
+        ctx.beginPath();
+        ctx.moveTo(-4, ry + 5);
+        ctx.lineTo(4, ry + 5);
+        ctx.lineTo(0, ry - 1);
+        ctx.closePath();
+        ctx.fill();
+
+        // Festive "Happy New Year 2027" text on hero/accent balloons
+        if (b.line1) {
+          ctx.fillStyle = "#3f1706";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.font = 'italic 700 11.5px "Cormorant Garamond", Georgia, serif';
+          if (b.line2) {
+            ctx.fillText(b.line1, 0, -11);
+            ctx.font = '700 15px "Playfair Display", Georgia, serif';
+            ctx.fillText(b.line2, 0, 9);
+          } else {
+            ctx.fillText(b.line1, 0, -2);
+          }
+        }
+
+        ctx.restore();
+
+        if (b.y < -140) balloons.splice(i, 1);
       }
       ctx.globalAlpha = 1;
 

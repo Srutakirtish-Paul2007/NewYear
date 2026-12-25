@@ -60,9 +60,13 @@ export default function App() {
   const [gateOpened, setGateOpened] = useState<boolean>(!config.design.showEnvelope);
   const [musicPlaying, setMusicPlaying] = useState<boolean>(false);
   const [soundMuted, setSoundMuted] = useState<boolean>(false);
+  const [flickering, setFlickering] = useState<boolean>(false);
+  const [testTargetMs, setTestTargetMs] = useState<number | null>(null);
+  const [testNonce, setTestNonce] = useState<number>(0);
   const [lightboxMemory, setLightboxMemory] = useState<MemoryPhotoItem | null>(null);
 
   const skyRef = useRef<SkyCanvasHandle | null>(null);
+  const flickerTimerRef = useRef<number | null>(null);
   const userPausedRef = useRef(false);
 
   // Configure Khat (Navjot Ahuja) instrumental & start music on load
@@ -173,12 +177,36 @@ export default function App() {
     setSoundMuted(muted);
   };
 
+  const triggerMidnightFlicker = useCallback(() => {
+    if (flickerTimerRef.current !== null) {
+      clearTimeout(flickerTimerRef.current);
+    }
+    setFlickering(false);
+    window.requestAnimationFrame(() => {
+      setFlickering(true);
+      flickerTimerRef.current = window.setTimeout(() => {
+        setFlickering(false);
+        flickerTimerRef.current = null;
+      }, 3900);
+    });
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (flickerTimerRef.current !== null) {
+        clearTimeout(flickerTimerRef.current);
+      }
+    };
+  }, []);
+
   const handleMidnightReached = useCallback(() => {
     if (gateOpened) {
+      triggerMidnightFlicker();
       if (!soundMuted) soundEngine.playGrandCelebration();
       skyRef.current?.launchGrandShow();
+      skyRef.current?.releaseNewYearBalloons();
     }
-  }, [gateOpened, soundMuted]);
+  }, [gateOpened, soundMuted, triggerMidnightFlicker]);
 
   const her = config.herName.trim() || "My Love";
   const yours = config.yourName.trim() || "Yours Forever";
@@ -195,6 +223,7 @@ export default function App() {
       />
       <div className="ambient-orb orb-1" />
       <div className="ambient-orb orb-2" />
+      <div className={`midnight-flicker-overlay ${flickering ? "active" : ""}`} aria-hidden="true" />
 
       <header className="top-bar">
         <div className="brand-pill">
@@ -254,7 +283,7 @@ export default function App() {
         />
       )}
 
-      <main>
+      <main className={flickering ? "midnight-flickering" : ""}>
         <HeroSection
           config={config}
           gateOpened={gateOpened}
@@ -263,6 +292,24 @@ export default function App() {
           hasCustomPortraitReset={
             herOverrides.extraPhotos.length > 0 || safePhotoIndex !== 0 || herOverrides.dotLevel !== undefined
           }
+          testTargetMs={testTargetMs}
+          testNonce={testNonce}
+          onSetTestSeconds={(secs) => {
+            setTestTargetMs(Date.now() + secs * 1000 + 400);
+            setTestNonce((n) => n + 1);
+          }}
+          onSetTestDateIso={(isoLocal) => {
+            const parsed = new Date(isoLocal).getTime();
+            if (!Number.isNaN(parsed)) {
+              setTestTargetMs(parsed);
+              setTestNonce((n) => n + 1);
+            }
+          }}
+          onResetTestTime={() => {
+            setFlickering(false);
+            setTestTargetMs(null);
+            setTestNonce((n) => n + 1);
+          }}
           onCelebrateFireworks={() => {
             soundEngine.unlock();
             skyRef.current?.launchGrandShow();
