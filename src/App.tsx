@@ -61,6 +61,8 @@ export default function App() {
   const [musicPlaying, setMusicPlaying] = useState<boolean>(false);
   const [soundMuted, setSoundMuted] = useState<boolean>(false);
   const [flickering, setFlickering] = useState<boolean>(false);
+  const [flickerNonce, setFlickerNonce] = useState<number>(0);
+  const [countdownDone, setCountdownDone] = useState<boolean>(false);
   const [testTargetMs, setTestTargetMs] = useState<number | null>(null);
   const [testNonce, setTestNonce] = useState<number>(0);
   const [lightboxMemory, setLightboxMemory] = useState<MemoryPhotoItem | null>(null);
@@ -183,11 +185,14 @@ export default function App() {
     }
     setFlickering(false);
     window.requestAnimationFrame(() => {
-      setFlickering(true);
-      flickerTimerRef.current = window.setTimeout(() => {
-        setFlickering(false);
-        flickerTimerRef.current = null;
-      }, 3900);
+      window.requestAnimationFrame(() => {
+        setFlickerNonce((n) => n + 1);
+        setFlickering(true);
+        flickerTimerRef.current = window.setTimeout(() => {
+          setFlickering(false);
+          flickerTimerRef.current = null;
+        }, 3900);
+      });
     });
   }, []);
 
@@ -199,14 +204,28 @@ export default function App() {
     };
   }, []);
 
+  const triggerMidnightMoment = useCallback(() => {
+    triggerMidnightFlicker();
+    soundEngine.unlock();
+    if (!soundMuted) {
+      soundEngine.playGrandCelebration();
+      if (!soundEngine.isMusicPlaying && !userPausedRef.current && soundEngine.startMusic()) {
+        setMusicPlaying(true);
+      }
+    }
+    skyRef.current?.launchGrandShow();
+    skyRef.current?.releaseNewYearBalloons();
+  }, [soundMuted, triggerMidnightFlicker]);
+
   const handleMidnightReached = useCallback(() => {
     if (gateOpened) {
-      triggerMidnightFlicker();
-      if (!soundMuted) soundEngine.playGrandCelebration();
-      skyRef.current?.launchGrandShow();
-      skyRef.current?.releaseNewYearBalloons();
+      triggerMidnightMoment();
     }
-  }, [gateOpened, soundMuted, triggerMidnightFlicker]);
+  }, [gateOpened, triggerMidnightMoment]);
+
+  const handleReplayMidnight = useCallback(() => {
+    triggerMidnightMoment();
+  }, [triggerMidnightMoment]);
 
   const her = config.herName.trim() || "My Love";
   const yours = config.yourName.trim() || "Yours Forever";
@@ -223,13 +242,27 @@ export default function App() {
       />
       <div className="ambient-orb orb-1" />
       <div className="ambient-orb orb-2" />
-      <div className={`midnight-flicker-overlay ${flickering ? "active" : ""}`} aria-hidden="true" />
+      <div
+        key={flickerNonce}
+        className={`midnight-flicker-overlay ${flickering ? "active" : ""}`}
+        aria-hidden="true"
+      />
 
       <header className="top-bar">
         <div className="brand-pill">
           ✨ 2027 <span className="hide-xs">• For {her}</span>
         </div>
         <div className="top-actions">
+          {countdownDone && gateOpened && (
+            <button
+              type="button"
+              className="icon-pill-btn replay-pill-btn"
+              onClick={handleReplayMidnight}
+              title="Replay 0s Midnight Celebration (Fireworks, Balloons, Glow & Chime)"
+            >
+              🔁 <span className="hide-xs">Replay 0s</span>
+            </button>
+          )}
           <button
             type="button"
             className="icon-pill-btn"
@@ -350,6 +383,8 @@ export default function App() {
             }))
           }
           onMidnightReached={handleMidnightReached}
+          onReplayMidnight={handleReplayMidnight}
+          onCountdownDoneChange={setCountdownDone}
         />
 
         {config.design.sections.letter && (

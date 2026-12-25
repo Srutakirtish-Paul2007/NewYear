@@ -264,6 +264,12 @@ label {
   box-shadow: 0 6px 20px rgba(var(--accent-rgb), 0.18);
 }
 
+.replay-pill-btn {
+  border-color: var(--border-strong);
+  background: rgba(var(--accent-rgb), 0.14);
+  color: var(--accent);
+}
+
 #gate-overlay {
   position: fixed;
   inset: 0;
@@ -508,8 +514,13 @@ body[data-layout="centered"] .hero-subtitle {
 
 body[data-layout="centered"] .countdown-wrap,
 body[data-layout="centered"] .countdown-test-bar,
+body[data-layout="centered"] .celebrate-replay-row,
 body[data-layout="centered"] .hero-cta-row {
   justify-content: center;
+}
+
+body[data-layout="centered"] .celebrate-stage {
+  align-items: center;
 }
 
 @media (max-width: 900px) {
@@ -578,8 +589,13 @@ body[data-layout="centered"] .hero-cta-row {
 
 @media (max-width: 900px) {
   .countdown-wrap,
-  .countdown-test-bar {
+  .countdown-test-bar,
+  .celebrate-replay-row {
     justify-content: center;
+  }
+
+  .celebrate-stage {
+    align-items: center;
   }
 }
 
@@ -612,6 +628,14 @@ body[data-layout="centered"] .hero-cta-row {
   margin-top: 6px;
 }
 
+.celebrate-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
 .celebrate-banner {
   display: inline-flex;
   align-items: center;
@@ -623,9 +647,45 @@ body[data-layout="centered"] .hero-cta-row {
   color: var(--accent);
   font-family: var(--font-serif);
   font-size: 1.45rem;
-  margin-bottom: 26px;
   box-shadow: 0 0 36px rgba(var(--accent-rgb), 0.22), inset 0 0 18px rgba(var(--accent-rgb), 0.1);
   animation: celebrateGlow 2.8s ease-in-out infinite alternate;
+}
+
+.celebrate-replay-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.btn-replay-midnight {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.24), rgba(var(--accent2-rgb), 0.2));
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 0 24px rgba(var(--accent-rgb), 0.18);
+  transition: all 0.25s ease;
+}
+
+.btn-replay-midnight:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: 0 8px 28px rgba(var(--accent-rgb), 0.34);
+}
+
+.celebrate-replay-note {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.96rem;
+  color: var(--text-muted);
 }
 
 @keyframes celebrateGlow {

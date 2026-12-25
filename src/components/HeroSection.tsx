@@ -22,6 +22,8 @@ interface HeroSectionProps {
   onAddAlternatePhotos: (dataUrls: string[]) => void;
   onHerPhotoReset: () => void;
   onMidnightReached: () => void;
+  onReplayMidnight: () => void;
+  onCountdownDoneChange?: (done: boolean) => void;
 }
 
 function computeRemaining(targetIso: string, overrideMs: number | null = null) {
@@ -64,7 +66,9 @@ export function HeroSection({
   onNextPhoto,
   onAddAlternatePhotos,
   onHerPhotoReset,
-  onMidnightReached
+  onMidnightReached,
+  onReplayMidnight,
+  onCountdownDoneChange
 }: HeroSectionProps) {
   const [timeLeft, setTimeLeft] = useState(() => computeRemaining(config.targetDate, testTargetMs));
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
@@ -103,6 +107,10 @@ export function HeroSection({
   useEffect(() => {
     setMidnightFired(false);
   }, [config.targetDate, testTargetMs, testNonce]);
+
+  useEffect(() => {
+    onCountdownDoneChange?.(config.design.sections.countdown && timeLeft.done);
+  }, [config.design.sections.countdown, timeLeft.done, onCountdownDoneChange]);
 
   useEffect(() => {
     const tick = () => {
@@ -160,8 +168,23 @@ export function HeroSection({
                 </div>
               </div>
             ) : (
-              <div className="celebrate-banner">
-                🥂 Happy 2027 — Our New Chapter Begins!
+              <div className="celebrate-stage">
+                <div className="celebrate-banner">
+                  🥂 Happy 2027 — Our New Chapter Begins!
+                </div>
+                <div className="celebrate-replay-row">
+                  <button
+                    type="button"
+                    className="btn-replay-midnight"
+                    onClick={onReplayMidnight}
+                    title="Missed midnight or want to see the 0s celebration again? Tap to replay"
+                  >
+                    <span aria-hidden="true">🔁</span> Replay 0s Midnight Magic
+                  </button>
+                  <span className="celebrate-replay-note">
+                    Missed 00:00 or want to watch it again?
+                  </span>
+                </div>
               </div>
             )}
 
