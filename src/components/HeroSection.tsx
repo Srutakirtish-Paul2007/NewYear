@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { DotPalette, FrameStyle, GiftConfig, PortraitMode } from "../types/gift";
+import type { DotPalette, GiftConfig, PortraitMode } from "../types/gift";
 import { compressImageFile } from "../utils/imageUtils";
 import { DottedPortraitCanvas } from "./DottedPortraitCanvas";
 
@@ -13,7 +13,6 @@ interface HeroSectionProps {
   onPortraitModeChange: (mode: PortraitMode) => void;
   onPortraitPaletteChange: (palette: DotPalette) => void;
   onDotLevelChange: (nextLevel: number) => void;
-  onFrameStyleCycle: (next: FrameStyle) => void;
   onNextPhoto: () => void;
   onAddAlternatePhotos: (dataUrls: string[]) => void;
   onHerPhotoReset: () => void;
@@ -45,7 +44,6 @@ export function HeroSection({
   onPortraitModeChange,
   onPortraitPaletteChange,
   onDotLevelChange,
-  onFrameStyleCycle,
   onNextPhoto,
   onAddAlternatePhotos,
   onHerPhotoReset,
@@ -55,12 +53,6 @@ export function HeroSection({
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
   const [midnightFired, setMidnightFired] = useState(false);
   const [scatterNonce, setScatterNonce] = useState(0);
-
-  const cycleFrame = () => {
-    const order: FrameStyle[] = ["arch", "polaroid", "circle"];
-    const next = order[(order.indexOf(config.frameStyle) + 1) % order.length];
-    onFrameStyleCycle(next);
-  };
 
   const handleLocalFilesChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(e.target.files || []).filter((f) => f.type.startsWith("image/"));
@@ -171,7 +163,7 @@ export function HeroSection({
       <div className="portrait-stage">
         <div className="portrait-halo" />
         <div
-          className={`portrait-frame frame-${config.frameStyle}`}
+          className="portrait-frame frame-arch"
           style={{ transform: `rotateY(${tilt.ry}deg) rotateX(${tilt.rx}deg)` }}
           onPointerMove={handlePointerMove}
           onPointerLeave={() => setTilt({ rx: 0, ry: 0 })}
@@ -271,9 +263,6 @@ export function HeroSection({
             </div>
             <button type="button" className="her-pill" onClick={() => setScatterNonce((n) => n + 1)}>
               💫 Sparkle
-            </button>
-            <button type="button" className="her-pill" onClick={cycleFrame}>
-              🖼️ {config.frameStyle}
             </button>
           </div>
           <div className="her-bar-group">

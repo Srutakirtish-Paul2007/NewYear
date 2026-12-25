@@ -12,7 +12,6 @@ import {
 } from "./components/StorySections";
 import type {
   DotPalette,
-  FrameStyle,
   GiftConfig,
   MemoryPhotoItem,
   PortraitMode
@@ -23,7 +22,6 @@ import { soundEngine } from "./utils/musicBox";
 interface HerPortraitOverrides {
   extraPhotos: string[];
   activePhotoIndex: number;
-  frameStyle?: FrameStyle;
   mode?: PortraitMode;
   palette?: DotPalette;
   dotLevel?: number;
@@ -48,7 +46,7 @@ export default function App() {
     () => ({
       ...SITE_CONFIG,
       heroPhoto: allHeroPhotos[safePhotoIndex] ?? SITE_CONFIG.heroPhoto,
-      frameStyle: herOverrides.frameStyle ?? SITE_CONFIG.frameStyle,
+      frameStyle: "arch",
       dotted: {
         ...SITE_CONFIG.dotted,
         mode: herOverrides.mode ?? SITE_CONFIG.dotted.mode,
@@ -277,9 +275,6 @@ export default function App() {
           }
           onDotLevelChange={(dotLevel) =>
             setHerOverrides((prev) => ({ ...prev, dotLevel }))
-          }
-          onFrameStyleCycle={(frameStyle) =>
-            setHerOverrides((prev) => ({ ...prev, frameStyle }))
           }
           onNextPhoto={() =>
             setHerOverrides((prev) => ({

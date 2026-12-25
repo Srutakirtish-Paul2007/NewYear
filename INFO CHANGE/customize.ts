@@ -29,7 +29,7 @@ export const SITE_CONFIG: GiftConfig = {
     "Every ordinary day felt like magic because I got to spend it with you. Here is to every laugh, late-night talk, and dream waiting for us in 2027.",
   heroPhoto: herPortrait, // Replace `herPortrait` or swap INFO CHANGE/photos/her-portrait.jpg
   alternatePhotos: [], // Optional extra photos e.g. [pic2, pic3] imported from ./photos/
-  frameStyle: "arch", // "arch" | "polaroid" | "circle"
+  frameStyle: "arch", // Fixed arch frame
   photoFocus: "center 20%", // "center top" | "center 20%" | "center center" | "center bottom"
   portraitCaption: "Projected in starlight — my favorite view in every year",
 

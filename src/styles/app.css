@@ -785,14 +785,14 @@ body[data-layout="centered"] .hero-cta-row {
 
 .portrait-moon-medallion {
   position: absolute;
-  top: 49%;
+  top: 56%;
   left: 50%;
-  width: 42%;
+  width: 39%;
   aspect-ratio: 1 / 1;
   transform: translate(-50%, -50%);
   border-radius: 50%;
   overflow: hidden;
-  z-index: 1;
+  z-index: 3;
   border: 1.5px solid rgba(var(--accent-rgb), 0.56);
   box-shadow: 0 0 38px rgba(var(--accent-rgb), 0.44), 0 0 85px rgba(var(--accent2-rgb), 0.28);
   animation: moonFloat 4.8s ease-in-out infinite alternate;

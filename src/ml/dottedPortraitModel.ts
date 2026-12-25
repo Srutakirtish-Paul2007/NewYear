@@ -242,13 +242,27 @@ export function generateHeartMoonCradleDots(
 
   const particles: DotParticle[] = [];
   const cx = canvasWidth * 0.5;
-  const cy = canvasHeight * 0.44;
+  const medallionCy = canvasHeight * 0.56;
+  const medallionR = canvasWidth * 0.195;
+  const heartCy = canvasHeight * 0.455;
   const scale = Math.min(canvasWidth, canvasHeight);
 
-  // 1. Glowing Heart Constellation crowning and framing her moonlit portrait
-  for (let i = 0; i < 650; i++) {
-    const t = (Math.PI * 2 * i) / 650 + (Math.random() - 0.5) * 0.03;
-    const thickness = 0.94 + Math.random() * 0.12;
+  const pushOutsideMedallion = (tx: number, ty: number, minPad = 10): [number, number] => {
+    const dx = tx - cx;
+    const dy = ty - medallionCy;
+    const dist = Math.hypot(dx, dy);
+    const minR = medallionR + minPad;
+    if (dist < minR) {
+      const ang = dist > 0.001 ? Math.atan2(dy, dx) : -Math.PI / 2;
+      return [cx + Math.cos(ang) * minR, medallionCy + Math.sin(ang) * minR];
+    }
+    return [tx, ty];
+  };
+
+  // 1. Glowing Heart Constellation framing her moonlit portrait cleanly above & around it
+  for (let i = 0; i < 620; i++) {
+    const t = (Math.PI * 2 * i) / 620 + (Math.random() - 0.5) * 0.025;
+    const thickness = 0.96 + Math.random() * 0.08;
     const hx = 16 * Math.pow(Math.sin(t), 3);
     const hy = -(
       13 * Math.cos(t) -
@@ -256,17 +270,16 @@ export function generateHeartMoonCradleDots(
       2 * Math.cos(3 * t) -
       Math.cos(4 * t)
     );
-    const s = scale * 0.0275 * thickness;
-    const tx = cx + hx * s;
-    const ty = cy + hy * s;
+    const s = canvasWidth * 0.0272 * thickness;
+    const [tx, ty] = pushOutsideMedallion(cx + hx * s, heartCy + hy * s, 9);
     particles.push({
       x: cx + (Math.random() - 0.5) * canvasWidth * 0.9,
-      y: cy + (Math.random() - 0.5) * canvasHeight * 0.9,
+      y: medallionCy + (Math.random() - 0.5) * canvasHeight * 0.9,
       targetX: tx,
       targetY: ty,
       vx: 0,
       vy: 0,
-      radius: 0.95 + Math.random() * 1.45,
+      radius: 0.9 + Math.random() * 1.35,
       color: pickDotColor(242, 167, 184, 0.68 + Math.random() * 0.28, i % 5 === 0, palette),
       alpha: 0.62 + Math.random() * 0.35,
       twinklePhase: Math.random() * Math.PI * 2,
@@ -275,47 +288,47 @@ export function generateHeartMoonCradleDots(
     });
   }
 
-  // 2. Luminous Crescent Moon Arc hugging the right-lower side of her heart
+  // 2. Luminous Crescent Moon cradling the lower-right rim of the portrait medallion
   for (let i = 0; i < 420; i++) {
-    const angle = -0.25 * Math.PI + Math.random() * 1.05 * Math.PI;
-    const baseR = scale * 0.34;
-    const crescentWidth =
-      Math.max(0.015, Math.sin(((angle + 0.25 * Math.PI) / (1.05 * Math.PI)) * Math.PI)) *
-      scale *
-      0.062;
-    const r = baseR + (Math.random() - 0.3) * crescentWidth;
-    const tx = cx + Math.cos(angle) * r + scale * 0.025;
-    const ty = canvasHeight * 0.49 + Math.sin(angle) * r;
+    const u = Math.random();
+    const angle = -0.32 * Math.PI + u * 1.08 * Math.PI;
+    const innerR = medallionR + canvasWidth * 0.032;
+    const crescentWidth = Math.pow(Math.sin(u * Math.PI), 0.78) * canvasWidth * 0.072;
+    const r = innerR + Math.random() * crescentWidth;
+    const tx = cx + Math.cos(angle) * r;
+    const ty = medallionCy + Math.sin(angle) * r;
     particles.push({
       x: cx + (Math.random() - 0.5) * canvasWidth,
-      y: cy + (Math.random() - 0.5) * canvasHeight,
+      y: medallionCy + (Math.random() - 0.5) * canvasHeight,
       targetX: tx,
       targetY: ty,
       vx: 0,
       vy: 0,
-      radius: 1.0 + Math.random() * 1.65,
+      radius: 0.95 + Math.random() * 1.5,
       color: pickDotColor(244, 208, 139, 0.8 + Math.random() * 0.2, true, palette),
-      alpha: 0.7 + Math.random() * 0.3,
+      alpha: 0.72 + Math.random() * 0.28,
       twinklePhase: Math.random() * Math.PI * 2,
       twinkleSpeed: 0.02 + Math.random() * 0.035,
       isFace: true
     });
   }
 
-  // 3. Soft Lunar Orbiting Stardust around the medallion
+  // 3. Soft Lunar Orbiting Stardust outside the photo medallion
   for (let i = 0; i < 190; i++) {
     const a = Math.random() * Math.PI * 2;
-    const r = scale * (0.29 + Math.random() * 0.19);
+    const r = medallionR + scale * (0.06 + Math.random() * 0.26);
+    const tx = Math.max(12, Math.min(canvasWidth - 12, cx + Math.cos(a) * r));
+    const ty = Math.max(46, Math.min(canvasHeight - 14, medallionCy + Math.sin(a) * r));
     particles.push({
       x: Math.random() * canvasWidth,
       y: Math.random() * canvasHeight,
-      targetX: cx + Math.cos(a) * r,
-      targetY: cy + Math.sin(a) * r,
+      targetX: tx,
+      targetY: ty,
       vx: 0,
       vy: 0,
-      radius: 0.75 + Math.random() * 1.15,
+      radius: 0.75 + Math.random() * 1.1,
       color: i % 3 === 0 ? "#ffb8cc" : "#fff5e1",
-      alpha: 0.25 + Math.random() * 0.55,
+      alpha: 0.25 + Math.random() * 0.5,
       twinklePhase: Math.random() * Math.PI * 2,
       twinkleSpeed: 0.018 + Math.random() * 0.028,
       isFace: false
