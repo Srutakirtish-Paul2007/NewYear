@@ -8,6 +8,21 @@ export type PortraitMode = "dotted" | "blend" | "photo" | "moon";
 export type DotDensity = "fine" | "balanced" | "dreamy";
 export type DotPalette = "starlight-gold" | "rose-constellation" | "true-color-glow";
 
+export type BollywoodSongId =
+  | "raabta"
+  | "tum-hi-ho"
+  | "pehla-nasha"
+  | "tera-ban-jaunga"
+  | "kal-ho-naa-ho"
+  | "kesariya";
+
+export interface MusicConfig {
+  defaultSong: BollywoodSongId;
+  autoCycle: boolean;
+  customAudioUrl?: string;
+  customAudioTitle?: string;
+}
+
 export interface DottedProjectionSettings {
   mode: PortraitMode;
   density: DotDensity;
@@ -95,6 +110,7 @@ export interface GiftConfig {
   photoFocus: string;
   portraitCaption: string;
   dotted: DottedProjectionSettings;
+  music?: MusicConfig;
   design: DesignConfig;
   teaseGate: TeaseGateConfig;
   letterHeading: string;

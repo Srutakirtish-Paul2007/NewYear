@@ -11,6 +11,7 @@ import {
   WishLanternSection
 } from "./components/StorySections";
 import type {
+  BollywoodSongId,
   DotPalette,
   FrameStyle,
   GiftConfig,
@@ -18,7 +19,7 @@ import type {
   PortraitMode
 } from "./types/gift";
 import { hexToRgbString } from "./utils/imageUtils";
-import { soundEngine } from "./utils/musicBox";
+import { BOLLYWOOD_SONGS, soundEngine } from "./utils/musicBox";
 
 interface HerPortraitOverrides {
   extraPhotos: string[];
@@ -62,13 +63,51 @@ export default function App() {
   const [gateOpened, setGateOpened] = useState<boolean>(!config.design.showEnvelope);
   const [musicPlaying, setMusicPlaying] = useState<boolean>(false);
   const [soundMuted, setSoundMuted] = useState<boolean>(false);
+  const [currentSong, setCurrentSong] = useState(() => soundEngine.getCurrentSong());
+  const [autoCycle, setAutoCycle] = useState<boolean>(() => soundEngine.isAutoCycleEnabled());
+  const [songMenuOpen, setSongMenuOpen] = useState<boolean>(false);
   const [lightboxMemory, setLightboxMemory] = useState<MemoryPhotoItem | null>(null);
 
   const skyRef = useRef<SkyCanvasHandle | null>(null);
+  const songPickerRef = useRef<HTMLDivElement | null>(null);
   const userPausedRef = useRef(false);
 
-  // Start romantic + New Year music immediately on load and keep playing until closed
+  // Sync song state from soundEngine
   useEffect(() => {
+    return soundEngine.subscribe(() => {
+      setCurrentSong(soundEngine.getCurrentSong());
+      setAutoCycle(soundEngine.isAutoCycleEnabled());
+      setMusicPlaying(soundEngine.isMusicPlaying);
+    });
+  }, []);
+
+  // Close Bollywood song menu on outside click or Escape
+  useEffect(() => {
+    if (!songMenuOpen) return;
+    const onPointerDown = (e: PointerEvent) => {
+      if (songPickerRef.current && !songPickerRef.current.contains(e.target as Node)) {
+        setSongMenuOpen(false);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSongMenuOpen(false);
+    };
+    window.addEventListener("pointerdown", onPointerDown);
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [songMenuOpen]);
+
+  // Configure Hindi Bollywood romantic playlist & start music on load
+  useEffect(() => {
+    soundEngine.configure({
+      songId: SITE_CONFIG.music?.defaultSong ?? "raabta",
+      autoCycle: SITE_CONFIG.music?.autoCycle ?? true,
+      customAudioUrl: SITE_CONFIG.music?.customAudioUrl,
+      customAudioTitle: SITE_CONFIG.music?.customAudioTitle
+    });
     if (soundEngine.startMusic()) {
       setMusicPlaying(true);
     }
@@ -170,6 +209,15 @@ export default function App() {
     setSoundMuted(muted);
   };
 
+  const handleSelectSong = (songId: BollywoodSongId) => {
+    soundEngine.unlock();
+    userPausedRef.current = false;
+    if (soundMuted) setSoundMuted(soundEngine.setMuted(false));
+    soundEngine.setSong(songId, true);
+    setMusicPlaying(soundEngine.isMusicPlaying);
+    setSongMenuOpen(false);
+  };
+
   const handleMidnightReached = useCallback(() => {
     if (gateOpened) {
       if (!soundMuted) soundEngine.playGrandCelebration();
@@ -209,6 +257,72 @@ export default function App() {
           >
             🎆 <span className="hide-xs">Fireworks</span>
           </button>
+          <div className="song-picker-wrap" ref={songPickerRef}>
+            <button
+              type="button"
+              className={`icon-pill-btn song-picker-trigger ${songMenuOpen ? "active" : ""}`}
+              onClick={() => setSongMenuOpen((o) => !o)}
+              aria-expanded={songMenuOpen}
+              title="Choose Hindi Bollywood Romantic Song"
+            >
+              🎶 <span className="song-pill-name">{currentSong.title}</span>
+              <span className="song-caret">▾</span>
+            </button>
+
+            {songMenuOpen && (
+              <div className="song-menu" role="menu" aria-label="Bollywood Romantic Songs">
+                <div className="song-menu-header">
+                  <span>Hindi Romantic Playlist</span>
+                  <button
+                    type="button"
+                    className="song-mini-btn"
+                    onClick={() => {
+                      soundEngine.unlock();
+                      userPausedRef.current = false;
+                      if (soundMuted) setSoundMuted(soundEngine.setMuted(false));
+                      soundEngine.nextSong();
+                    }}
+                    title="Play next Bollywood song"
+                  >
+                    Next ⏭
+                  </button>
+                </div>
+                <div className="song-menu-list">
+                  {BOLLYWOOD_SONGS.map((song) => {
+                    const isActive = currentSong.id === song.id;
+                    return (
+                      <button
+                        key={song.id}
+                        type="button"
+                        role="menuitemradio"
+                        aria-checked={isActive}
+                        className={`song-menu-item ${isActive ? "active" : ""}`}
+                        onClick={() => handleSelectSong(song.id)}
+                      >
+                        <div className="song-item-main">
+                          <span className="song-item-title">
+                            {isActive ? "♥ " : ""}
+                            {song.title}
+                          </span>
+                          <span className="song-item-sub">{song.subtitle}</span>
+                        </div>
+                        <span className="song-item-mood">{song.mood}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+                <div className="song-menu-footer">
+                  <button
+                    type="button"
+                    className={`song-cycle-toggle ${autoCycle ? "active" : ""}`}
+                    onClick={() => soundEngine.setAutoCycle(!autoCycle)}
+                  >
+                    {autoCycle ? "🔁 Auto-cycle songs: On" : "🔂 Loop current song"}
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
           <button type="button" className="icon-pill-btn" onClick={handleToggleMusic}>
             🎵 <span>{musicPlaying ? "Pause" : "Play"}</span>
             <span className="hide-xs">Music</span>

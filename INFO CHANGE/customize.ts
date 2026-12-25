@@ -44,6 +44,14 @@ export const SITE_CONFIG: GiftConfig = {
     photoOpacityInBlend: 0.62
   },
 
+  // 3B. HINDI BOLLYWOOD ROMANTIC BACKGROUND MUSIC
+  music: {
+    defaultSong: "raabta", // "raabta" | "tum-hi-ho" | "pehla-nasha" | "tera-ban-jaunga" | "kal-ho-naa-ho" | "kesariya"
+    autoCycle: true, // Smoothly transitions through the Bollywood romantic playlist after each song
+    customAudioUrl: "", // Optional: import an .mp3 into INFO CHANGE/ and pass it here to play your own song file
+    customAudioTitle: ""
+  },
+
   // 4. WEBSITE DESIGN, COLORS & EFFECTS
   design: {
     theme: "midnight", // "midnight" | "rose" | "aurora" | "velvet" | "lavender"
