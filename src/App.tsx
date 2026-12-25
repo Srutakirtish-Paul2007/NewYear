@@ -63,8 +63,6 @@ export default function App() {
   const [flickering, setFlickering] = useState<boolean>(false);
   const [flickerNonce, setFlickerNonce] = useState<number>(0);
   const [countdownDone, setCountdownDone] = useState<boolean>(false);
-  const [testTargetMs, setTestTargetMs] = useState<number | null>(null);
-  const [testNonce, setTestNonce] = useState<number>(0);
   const [lightboxMemory, setLightboxMemory] = useState<MemoryPhotoItem | null>(null);
 
   const skyRef = useRef<SkyCanvasHandle | null>(null);
@@ -325,24 +323,6 @@ export default function App() {
           hasCustomPortraitReset={
             herOverrides.extraPhotos.length > 0 || safePhotoIndex !== 0 || herOverrides.dotLevel !== undefined
           }
-          testTargetMs={testTargetMs}
-          testNonce={testNonce}
-          onSetTestSeconds={(secs) => {
-            setTestTargetMs(Date.now() + secs * 1000 + 400);
-            setTestNonce((n) => n + 1);
-          }}
-          onSetTestDateIso={(isoLocal) => {
-            const parsed = new Date(isoLocal).getTime();
-            if (!Number.isNaN(parsed)) {
-              setTestTargetMs(parsed);
-              setTestNonce((n) => n + 1);
-            }
-          }}
-          onResetTestTime={() => {
-            setFlickering(false);
-            setTestTargetMs(null);
-            setTestNonce((n) => n + 1);
-          }}
           onCelebrateFireworks={() => {
             soundEngine.unlock();
             skyRef.current?.launchGrandShow();

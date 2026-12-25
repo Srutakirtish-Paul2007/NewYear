@@ -513,7 +513,6 @@ body[data-layout="centered"] .hero-subtitle {
 }
 
 body[data-layout="centered"] .countdown-wrap,
-body[data-layout="centered"] .countdown-test-bar,
 body[data-layout="centered"] .celebrate-replay-row,
 body[data-layout="centered"] .hero-cta-row {
   justify-content: center;
@@ -589,7 +588,6 @@ body[data-layout="centered"] .celebrate-stage {
 
 @media (max-width: 900px) {
   .countdown-wrap,
-  .countdown-test-bar,
   .celebrate-replay-row {
     justify-content: center;
   }
@@ -695,49 +693,6 @@ body[data-layout="centered"] .celebrate-stage {
   to {
     box-shadow: 0 0 46px rgba(var(--accent-rgb), 0.42), inset 0 0 22px rgba(var(--accent2-rgb), 0.16);
   }
-}
-
-.countdown-test-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin: -10px 0 24px;
-}
-
-.test-pill-btn {
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: rgba(14, 12, 28, 0.72);
-  border: 1px solid var(--border-soft);
-  color: var(--text-dim);
-  font-family: var(--font-sans);
-  font-size: 0.74rem;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.test-pill-btn:hover,
-.test-pill-btn.active {
-  color: var(--accent);
-  border-color: var(--border-strong);
-  background: rgba(var(--accent-rgb), 0.16);
-}
-
-.test-datetime-input {
-  padding: 5px 10px;
-  border-radius: 999px;
-  background: rgba(14, 12, 28, 0.76);
-  border: 1px solid var(--border-soft);
-  color: var(--text-main);
-  font-family: var(--font-sans);
-  font-size: 0.74rem;
-  color-scheme: dark;
-}
-
-.test-datetime-input:focus {
-  outline: none;
-  border-color: var(--border-strong);
 }
 
 .midnight-flicker-overlay {
