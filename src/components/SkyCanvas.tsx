@@ -81,6 +81,7 @@ interface HeliumBalloon {
   glowColor: string;
   line1?: string;
   line2?: string;
+  line3?: string;
 }
 
 interface Petal {
@@ -300,27 +301,28 @@ export const SkyCanvas = forwardRef<SkyCanvasHandle, SkyCanvasProps>(function Sk
         }, i * 170);
       }
 
-      // 2. Hero center "Happy New Year 2027" helium balloon rising like the hero lantern
+      // 2. Hero center "Happy New Year Babu 2027" helium balloon rising like the hero lantern
       balloonsRef.current.push({
         x: w * 0.5,
         y: h + 85,
         vy: -0.82,
         swayPhase: 0,
         swayAmp: 12,
-        scale: w < 520 ? 1.25 : 1.58,
+        scale: w < 520 ? 1.28 : 1.62,
         tier: "hero",
         colorTop: "rgba(255, 247, 224, 0.98)",
         colorMid: "rgba(246, 198, 118, 0.94)",
         colorEdge: "rgba(182, 118, 38, 0.96)",
         glowColor: "rgba(255, 226, 155, 0.58)",
         line1: "Happy New Year",
-        line2: "2027 ♥"
+        line2: "Babu ♥",
+        line3: "2027"
       });
 
       // 3. Flanking medium celebratory helium balloons
       const flankers: Array<{ xr: number; delay: number; line1?: string; line2?: string }> = [
-        { xr: 0.2, delay: 220, line1: "2027", line2: "✨" },
-        { xr: 0.8, delay: 360, line1: "Happy", line2: "2027" },
+        { xr: 0.2, delay: 220, line1: "Babu ♥", line2: "2027" },
+        { xr: 0.8, delay: 360, line1: "Happy", line2: "New Year" },
         { xr: 0.34, delay: 620 },
         { xr: 0.66, delay: 760 }
       ];
@@ -674,8 +676,8 @@ export const SkyCanvas = forwardRef<SkyCanvasHandle, SkyCanvasProps>(function Sk
         ctx.globalAlpha = baseAlpha;
 
         const isLabeled = Boolean(b.line1);
-        const rx = isLabeled ? 46 : 26;
-        const ry = isLabeled ? 54 : 32;
+        const rx = isLabeled ? 48 : 26;
+        const ry = isLabeled ? 56 : 32;
 
         // Soft helium aura
         const auraR = isLabeled ? 92 : 52;
@@ -739,15 +741,21 @@ export const SkyCanvas = forwardRef<SkyCanvasHandle, SkyCanvasProps>(function Sk
         ctx.closePath();
         ctx.fill();
 
-        // Festive "Happy New Year 2027" text on hero/accent balloons
+        // Festive "Happy New Year Babu" text on hero/accent balloons
         if (b.line1) {
           ctx.fillStyle = "#3f1706";
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
-          ctx.font = 'italic 700 11.5px "Cormorant Garamond", Georgia, serif';
-          if (b.line2) {
-            ctx.fillText(b.line1, 0, -11);
+          ctx.font = 'italic 700 11px "Cormorant Garamond", Georgia, serif';
+          if (b.line3) {
+            ctx.fillText(b.line1, 0, -17);
             ctx.font = '700 15px "Playfair Display", Georgia, serif';
+            ctx.fillText(b.line2 || "", 0, -1);
+            ctx.font = '700 12.5px "Playfair Display", Georgia, serif';
+            ctx.fillText(b.line3, 0, 16);
+          } else if (b.line2) {
+            ctx.fillText(b.line1, 0, -10);
+            ctx.font = '700 14.5px "Playfair Display", Georgia, serif';
             ctx.fillText(b.line2, 0, 9);
           } else {
             ctx.fillText(b.line1, 0, -2);
