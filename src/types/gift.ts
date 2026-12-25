@@ -9,6 +9,7 @@ export type DotDensity = "fine" | "balanced" | "dreamy";
 export type DotPalette = "starlight-gold" | "rose-constellation" | "true-color-glow";
 
 export type BollywoodSongId =
+  | "kaun-tujhe"
   | "midnight-medley"
   | "raabta"
   | "tum-hi-ho"

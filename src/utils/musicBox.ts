@@ -1,18 +1,13 @@
 import type { BollywoodSongId } from "../types/gift";
 
-export interface BollywoodSongMeta {
-  id: BollywoodSongId;
-  title: string;
-  subtitle: string;
-  mood: string;
-}
-
 interface SongBar {
   chord: [string, string, string, string];
   melody: Array<[string, number]>;
 }
 
-interface BollywoodSongArrangement extends BollywoodSongMeta {
+interface BollywoodSongArrangement {
+  id: BollywoodSongId;
+  title: string;
   bpm: number;
   bars: SongBar[];
 }
@@ -46,403 +41,93 @@ function noteToFreq(note: string): number {
   return 440 * Math.pow(2, (midi - 69) / 12);
 }
 
-const BOLLYWOOD_ARRANGEMENTS: BollywoodSongArrangement[] = [
-  {
-    id: "midnight-medley",
-    title: "Midnight Medley",
-    subtitle: "Tum Hi Ho • Raabta • Pehla Nasha • Kal Ho Naa Ho",
-    mood: "Soothing mix",
-    bpm: 65,
-    bars: [
-      // Part 1: Tum Hi Ho (soft felt-piano intro + soulful chorus)
-      {
-        chord: ["F3", "Ab3", "C4", "Eb4"],
-        melody: [["F4", 1], ["Ab4", 1], ["C5", 1], ["Ab4", 1]]
-      },
-      {
-        chord: ["Db3", "F3", "Ab3", "C4"],
-        melody: [["Db4", 1], ["F4", 1], ["Ab4", 1], ["F4", 1]]
-      },
-      {
-        chord: ["F3", "Ab3", "C4", "Eb4"],
-        melody: [["C5", 0.75], ["C5", 0.25], ["Db5", 0.5], ["C5", 0.5], ["Bb4", 1.5], ["-", 0.5]]
-      },
-      {
-        chord: ["Bb2", "F3", "Ab3", "Db4"],
-        melody: [["Bb4", 0.5], ["C5", 0.5], ["Bb4", 0.5], ["Ab4", 1.5], ["Ab4", 0.5], ["Bb4", 0.5]]
-      },
-      {
-        chord: ["Eb3", "G3", "Bb3", "Eb4"],
-        melody: [["C5", 0.5], ["Bb4", 0.5], ["Ab4", 0.5], ["G4", 0.5], ["F4", 2.0]]
-      },
-      {
-        chord: ["C3", "G3", "Bb3", "E4"],
-        melody: [["-", 1.0], ["G4", 1.0], ["A4", 2.0]]
-      },
-      // Part 2: Raabta (dreamy destiny phrase)
-      {
-        chord: ["F3", "C4", "F4", "A4"],
-        melody: [["A4", 0.5], ["A4", 0.5], ["A4", 0.5], ["Bb4", 0.5], ["A4", 1.0], ["G4", 1.0]]
-      },
-      {
-        chord: ["D3", "A3", "D4", "F4"],
-        melody: [["G4", 0.5], ["G4", 0.5], ["A4", 0.5], ["G4", 0.5], ["F4", 0.5], ["E4", 0.5], ["F4", 1.0]]
-      },
-      {
-        chord: ["Bb2", "F3", "Bb3", "D4"],
-        melody: [["F4", 0.5], ["G4", 0.5], ["A4", 1.0], ["A4", 0.5], ["Bb4", 0.5], ["A4", 0.5], ["G4", 0.5]]
-      },
-      {
-        chord: ["F3", "C4", "F4", "A4"],
-        melody: [["F4", 0.5], ["G4", 0.5], ["A4", 0.5], ["Bb4", 0.5], ["A4", 0.5], ["G4", 0.5], ["F4", 1.0]]
-      },
-      // Part 3: Pehla Nasha (floating slow-motion romance)
-      {
-        chord: ["F3", "C4", "F4", "A4"],
-        melody: [["F4", 0.5], ["G4", 0.5], ["A4", 0.5], ["C5", 1.5], ["C5", 0.5], ["D5", 0.5]]
-      },
-      {
-        chord: ["D3", "A3", "D4", "F4"],
-        melody: [["C5", 0.5], ["A4", 1.5], ["A4", 0.5], ["Bb4", 0.5], ["C5", 0.5], ["A4", 0.5]]
-      },
-      {
-        chord: ["G3", "Bb3", "D4", "G4"],
-        melody: [["G4", 0.5], ["A4", 0.5], ["Bb4", 0.5], ["A4", 0.5], ["G4", 2.0]]
-      },
-      {
-        chord: ["C3", "G3", "C4", "E4"],
-        melody: [["F4", 0.5], ["G4", 0.5], ["A4", 0.5], ["F4", 1.5], ["-", 1.0]]
-      },
-      // Part 4: Kal Ho Naa Ho (tender midnight outro)
-      {
-        chord: ["C3", "G3", "C4", "E4"],
-        melody: [["C5", 0.5], ["B4", 0.5], ["C5", 1.0], ["G4", 1.0], ["-", 1.0]]
-      },
-      {
-        chord: ["F3", "A3", "C4", "E4"],
-        melody: [["G4", 0.5], ["A4", 0.5], ["B4", 0.5], ["C5", 0.5], ["D5", 0.5], ["C5", 0.5], ["B4", 1.0]]
-      },
-      {
-        chord: ["G3", "B3", "D4", "G4"],
-        melody: [["A4", 0.5], ["G4", 1.0], ["G4", 0.5], ["A4", 0.5], ["G4", 0.5], ["F4", 0.5], ["E4", 0.5]]
-      },
-      {
-        chord: ["C3", "G3", "C4", "E4"],
-        melody: [["D4", 1.0], ["C4", 2.0], ["-", 1.0]]
-      }
-    ]
-  },
-  {
-    id: "raabta",
-    title: "Raabta",
-    subtitle: "Kehte Hain Khuda Ne • Agent Vinod",
-    mood: "Written in the stars",
-    bpm: 70,
-    bars: [
-      {
-        chord: ["F3", "C4", "F4", "A4"],
-        melody: [["F4", 1], ["A4", 1], ["C5", 1], ["A4", 1]]
-      },
-      {
-        chord: ["D3", "A3", "D4", "F4"],
-        melody: [["D4", 1], ["F4", 1], ["A4", 1], ["F4", 1]]
-      },
-      {
-        chord: ["F3", "C4", "F4", "A4"],
-        melody: [["A4", 0.5], ["A4", 0.5], ["A4", 0.5], ["Bb4", 0.5], ["A4", 1], ["G4", 1]]
-      },
-      {
-        chord: ["D3", "A3", "D4", "F4"],
-        melody: [["G4", 0.5], ["G4", 0.5], ["A4", 0.5], ["G4", 0.5], ["F4", 0.5], ["E4", 0.5], ["F4", 1]]
-      },
-      {
-        chord: ["F3", "C4", "F4", "A4"],
-        melody: [["A4", 0.5], ["A4", 0.5], ["A4", 0.5], ["Bb4", 0.5], ["A4", 1], ["G4", 1]]
-      },
-      {
-        chord: ["C3", "G3", "C4", "E4"],
-        melody: [["G4", 0.5], ["G4", 0.5], ["A4", 0.5], ["G4", 0.5], ["F4", 0.5], ["E4", 0.5], ["F4", 1]]
-      },
-      {
-        chord: ["Bb2", "F3", "Bb3", "D4"],
-        melody: [["C5", 0.5], ["C5", 0.5], ["D5", 0.5], ["C5", 0.5], ["Bb4", 1], ["Bb4", 0.5], ["C5", 0.5]]
-      },
-      {
-        chord: ["C3", "G3", "C4", "E4"],
-        melody: [["Bb4", 0.5], ["A4", 0.5], ["Bb4", 0.5], ["A4", 0.5], ["G4", 1], ["A4", 1]]
-      },
-      {
-        chord: ["D3", "A3", "D4", "F4"],
-        melody: [["A4", 0.5], ["A4", 0.5], ["Bb4", 0.5], ["A4", 0.5], ["G4", 1], ["G4", 0.5], ["A4", 0.5]]
-      },
-      {
-        chord: ["C3", "G3", "C4", "E4"],
-        melody: [["G4", 0.5], ["F4", 0.5], ["G4", 0.5], ["F4", 0.5], ["E4", 0.5], ["E4", 0.5], ["F4", 1]]
-      },
-      {
-        chord: ["F3", "C4", "F4", "A4"],
-        melody: [["F4", 0.5], ["G4", 0.5], ["A4", 1], ["A4", 0.5], ["Bb4", 0.5], ["A4", 0.5], ["G4", 0.5]]
-      },
-      {
-        chord: ["D3", "A3", "D4", "F4"],
-        melody: [["F4", 0.5], ["G4", 0.5], ["A4", 1], ["G4", 0.5], ["F4", 0.5], ["G4", 0.5], ["F4", 0.5]]
-      },
-      {
-        chord: ["Bb2", "F3", "Bb3", "D4"],
-        melody: [["A4", 0.5], ["Bb4", 0.5], ["C5", 0.5], ["Bb4", 0.5], ["A4", 0.5], ["G4", 0.5], ["F4", 0.5], ["G4", 0.5]]
-      },
-      {
-        chord: ["F3", "C4", "F4", "A4"],
-        melody: [["F4", 0.5], ["G4", 0.5], ["A4", 0.5], ["A4", 0.5], ["Bb4", 0.5], ["A4", 0.5], ["F4", 1]]
-      }
-    ]
-  },
-  {
-    id: "tum-hi-ho",
-    title: "Tum Hi Ho",
-    subtitle: "Aashiqui 2 • Soft Felt Piano",
-    mood: "Deep devotion",
-    bpm: 64,
-    bars: [
-      {
-        chord: ["F3", "Ab3", "C4", "F4"],
-        melody: [["F4", 0.5], ["Ab4", 0.5], ["C5", 0.5], ["F5", 0.5], ["C5", 0.5], ["Ab4", 0.5], ["C5", 0.5], ["Ab4", 0.5]]
-      },
-      {
-        chord: ["Db3", "F3", "Ab3", "Db4"],
-        melody: [["Db4", 0.5], ["F4", 0.5], ["Ab4", 0.5], ["Db5", 0.5], ["Ab4", 0.5], ["F4", 0.5], ["Ab4", 0.5], ["F4", 0.5]]
-      },
-      {
-        chord: ["Bb2", "Db3", "F3", "Bb3"],
-        melody: [["Bb3", 0.5], ["Db4", 0.5], ["F4", 0.5], ["Bb4", 0.5], ["F4", 0.5], ["Db4", 0.5], ["F4", 0.5], ["Db4", 0.5]]
-      },
-      {
-        chord: ["C3", "E3", "G3", "C4"],
-        melody: [["C4", 0.5], ["E4", 0.5], ["G4", 0.5], ["C5", 0.5], ["Bb4", 0.5], ["G4", 0.5], ["E4", 0.5], ["C4", 0.5]]
-      },
-      {
-        chord: ["F3", "Ab3", "C4", "F4"],
-        melody: [["G4", 0.5], ["Ab4", 0.5], ["Bb4", 0.5], ["Ab4", 0.5], ["G4", 0.5], ["F4", 0.5], ["G4", 0.5], ["Ab4", 0.5]]
-      },
-      {
-        chord: ["Bb2", "Db3", "F3", "Bb3"],
-        melody: [["G4", 0.5], ["F4", 1], ["-", 0.5], ["F4", 0.5], ["G4", 0.5], ["Ab4", 0.5], ["Bb4", 0.5]]
-      },
-      {
-        chord: ["Eb3", "G3", "Bb3", "Eb4"],
-        melody: [["Ab4", 0.5], ["G4", 0.5], ["F4", 0.5], ["Eb4", 0.5], ["F4", 1.5], ["-", 0.5]]
-      },
-      {
-        chord: ["Ab2", "Eb3", "Ab3", "C4"],
-        melody: [["-", 0.5], ["Ab4", 0.5], ["Bb4", 0.5], ["C5", 0.5], ["Bb4", 0.5], ["Ab4", 0.5], ["G4", 1]]
-      },
-      {
-        chord: ["F3", "Ab3", "C4", "F4"],
-        melody: [["C5", 0.5], ["C5", 0.5], ["Db5", 0.5], ["C5", 0.5], ["Bb4", 1.5], ["-", 0.5]]
-      },
-      {
-        chord: ["Bb2", "Db3", "F3", "Bb3"],
-        melody: [["Bb4", 0.5], ["C5", 0.5], ["Bb4", 0.5], ["Ab4", 1.5], ["Ab4", 0.5], ["Bb4", 0.5]]
-      },
-      {
-        chord: ["Eb3", "G3", "Bb3", "Eb4"],
-        melody: [["C5", 0.5], ["Bb4", 0.5], ["Ab4", 0.5], ["G4", 0.5], ["F4", 1.5], ["-", 0.5]]
-      },
-      {
-        chord: ["C3", "E3", "G3", "C4"],
-        melody: [["C5", 0.5], ["Bb4", 0.5], ["Ab4", 0.5], ["G4", 0.5], ["Ab4", 0.5], ["G4", 0.5], ["-", 1]]
-      },
-      {
-        chord: ["Bb2", "Db3", "F3", "Bb3"],
-        melody: [["F4", 0.5], ["G4", 0.5], ["Ab4", 0.5], ["Bb4", 0.5], ["Ab4", 0.5], ["G4", 0.5], ["Ab4", 0.5], ["G4", 0.5]]
-      },
-      {
-        chord: ["F3", "Ab3", "C4", "F4"],
-        melody: [["F4", 2.5], ["-", 1.5]]
-      }
-    ]
-  },
-  {
-    id: "pehla-nasha",
-    title: "Pehla Nasha",
-    subtitle: "Jo Jeeta Wohi Sikandar • Dreamy Classic",
-    mood: "First blush",
-    bpm: 68,
-    bars: [
-      {
-        chord: ["F3", "C4", "F4", "A4"],
-        melody: [["F4", 0.5], ["C5", 0.5], ["A4", 0.5], ["C5", 0.5], ["F5", 1], ["C5", 1]]
-      },
-      {
-        chord: ["Bb2", "F3", "Bb3", "D4"],
-        melody: [["D5", 0.5], ["Bb4", 0.5], ["G4", 0.5], ["Bb4", 0.5], ["C5", 1], ["A4", 1]]
-      },
-      {
-        chord: ["F3", "C4", "F4", "A4"],
-        melody: [["F4", 0.5], ["G4", 0.5], ["A4", 0.5], ["C5", 1.5], ["C5", 0.5], ["D5", 0.5]]
-      },
-      {
-        chord: ["D3", "A3", "D4", "F4"],
-        melody: [["C5", 0.5], ["A4", 1.5], ["A4", 0.5], ["Bb4", 0.5], ["C5", 0.5], ["A4", 0.5]]
-      },
-      {
-        chord: ["C3", "G3", "C4", "E4"],
-        melody: [["G4", 0.5], ["A4", 0.5], ["Bb4", 0.5], ["A4", 0.5], ["G4", 1.5], ["-", 0.5]]
-      },
-      {
-        chord: ["Bb2", "F3", "Bb3", "D4"],
-        melody: [["G4", 0.5], ["A4", 0.5], ["Bb4", 0.5], ["C5", 0.5], ["Bb4", 0.5], ["A4", 0.5], ["G4", 1]]
-      },
-      {
-        chord: ["C3", "G3", "C4", "E4"],
-        melody: [["F4", 0.5], ["G4", 0.5], ["A4", 0.5], ["G4", 0.5], ["F4", 0.5], ["G4", 1.5]]
-      },
-      {
-        chord: ["Bb2", "F3", "Bb3", "D4"],
-        melody: [["G4", 0.5], ["A4", 0.5], ["Bb4", 0.5], ["C5", 0.5], ["Bb4", 0.5], ["A4", 0.5], ["G4", 1]]
-      },
-      {
-        chord: ["F3", "C4", "F4", "A4"],
-        melody: [["F4", 0.5], ["G4", 0.5], ["A4", 0.5], ["F4", 2.5]]
-      }
-    ]
-  },
-  {
-    id: "tera-ban-jaunga",
-    title: "Tera Ban Jaunga",
-    subtitle: "Kabir Singh • Romantic Promise",
-    mood: "Forever yours",
-    bpm: 70,
-    bars: [
-      {
-        chord: ["G3", "B3", "D4", "G4"],
-        melody: [["B4", 0.5], ["C5", 0.5], ["D5", 0.5], ["D5", 0.5], ["D5", 0.5], ["E5", 0.5], ["D5", 0.5], ["C5", 0.5]]
-      },
-      {
-        chord: ["E3", "G3", "B3", "E4"],
-        melody: [["B4", 1], ["A4", 0.5], ["B4", 0.5], ["C5", 0.5], ["C5", 0.5], ["C5", 0.5], ["D5", 0.5]]
-      },
-      {
-        chord: ["C3", "E3", "G3", "C4"],
-        melody: [["C5", 0.5], ["B4", 0.5], ["A4", 1], ["G4", 0.5], ["A4", 0.5], ["B4", 0.5], ["B4", 0.5]]
-      },
-      {
-        chord: ["D3", "F#3", "A3", "D4"],
-        melody: [["B4", 0.5], ["C5", 0.5], ["B4", 0.5], ["A4", 0.5], ["G4", 1.5], ["-", 0.5]]
-      },
-      {
-        chord: ["G3", "B3", "D4", "G4"],
-        melody: [["D5", 0.5], ["D5", 0.5], ["E5", 0.5], ["D5", 0.5], ["C5", 0.5], ["B4", 0.5], ["C5", 0.5], ["B4", 0.5]]
-      },
-      {
-        chord: ["E3", "G3", "B3", "E4"],
-        melody: [["A4", 0.5], ["B4", 0.5], ["A4", 0.5], ["G4", 1.5], ["G4", 0.5], ["A4", 0.5]]
-      },
-      {
-        chord: ["C3", "E3", "G3", "C4"],
-        melody: [["B4", 0.5], ["C5", 0.5], ["D5", 0.5], ["C5", 0.5], ["B4", 0.5], ["A4", 0.5], ["G4", 0.5], ["A4", 0.5]]
-      },
-      {
-        chord: ["D3", "F#3", "A3", "D4"],
-        melody: [["G4", 1], ["B4", 0.5], ["C5", 0.5], ["D5", 0.5], ["C5", 0.5], ["B4", 0.5], ["A4", 0.5]]
-      },
-      {
-        chord: ["G3", "B3", "D4", "G4"],
-        melody: [["G4", 0.5], ["A4", 0.5], ["B4", 0.5], ["C5", 0.5], ["B4", 0.5], ["A4", 0.5], ["G4", 1]]
-      }
-    ]
-  },
-  {
-    id: "kal-ho-naa-ho",
-    title: "Kal Ho Naa Ho",
-    subtitle: "Heartfelt Midnight Piano Theme",
-    mood: "Cherish every moment",
-    bpm: 66,
-    bars: [
-      {
-        chord: ["C3", "G3", "C4", "E4"],
-        melody: [["C5", 0.5], ["B4", 0.5], ["C5", 1], ["G4", 1], ["C5", 0.5], ["B4", 0.5]]
-      },
-      {
-        chord: ["G3", "B3", "D4", "G4"],
-        melody: [["C5", 1], ["G4", 1], ["C5", 0.5], ["D5", 0.5], ["E5", 0.5], ["D5", 0.5]]
-      },
-      {
-        chord: ["C3", "G3", "C4", "E4"],
-        melody: [["E4", 0.5], ["F4", 0.5], ["G4", 0.5], ["G4", 0.5], ["A4", 0.5], ["G4", 0.5], ["F4", 0.5], ["E4", 0.5]]
-      },
-      {
-        chord: ["F3", "A3", "C4", "F4"],
-        melody: [["D4", 0.5], ["E4", 0.5], ["F4", 0.5], ["E4", 0.5], ["D4", 0.5], ["C4", 1.5]]
-      },
-      {
-        chord: ["C3", "G3", "C4", "E4"],
-        melody: [["E4", 0.5], ["F4", 0.5], ["G4", 0.5], ["G4", 0.5], ["A4", 0.5], ["G4", 0.5], ["F4", 0.5], ["E4", 0.5]]
-      },
-      {
-        chord: ["G3", "B3", "D4", "G4"],
-        melody: [["D4", 0.5], ["E4", 0.5], ["F4", 0.5], ["E4", 0.5], ["D4", 0.5], ["C4", 1.5]]
-      },
-      {
-        chord: ["A3", "C4", "E4", "A4"],
-        melody: [["G4", 0.5], ["A4", 0.5], ["B4", 0.5], ["C5", 0.5], ["C5", 0.5], ["D5", 0.5], ["C5", 0.5], ["B4", 0.5]]
-      },
-      {
-        chord: ["F3", "A3", "C4", "F4"],
-        melody: [["A4", 1], ["A4", 0.5], ["B4", 0.5], ["C5", 0.5], ["D5", 0.5], ["C5", 0.5], ["B4", 0.5]]
-      },
-      {
-        chord: ["G3", "B3", "D4", "G4"],
-        melody: [["A4", 0.5], ["G4", 1], ["-", 0.5], ["G4", 0.5], ["A4", 0.5], ["G4", 0.5], ["F4", 0.5]]
-      },
-      {
-        chord: ["C3", "G3", "C4", "E4"],
-        melody: [["E4", 0.5], ["D4", 0.5], ["C4", 2], ["-", 1]]
-      }
-    ]
-  },
-  {
-    id: "kesariya",
-    title: "Kesariya",
-    subtitle: "Brahmastra • Soft Acoustic",
-    mood: "Golden glow",
-    bpm: 72,
-    bars: [
-      {
-        chord: ["C3", "G3", "C4", "E4"],
-        melody: [["G4", 0.5], ["A4", 0.5], ["C5", 0.5], ["C5", 0.5], ["B4", 0.5], ["A4", 0.5], ["G4", 0.5], ["E4", 0.5]]
-      },
-      {
-        chord: ["A3", "C4", "E4", "A4"],
-        melody: [["G4", 1.5], ["-", 0.5], ["G4", 0.5], ["A4", 0.5], ["C5", 0.5], ["C5", 0.5]]
-      },
-      {
-        chord: ["F3", "A3", "C4", "F4"],
-        melody: [["D5", 0.5], ["C5", 0.5], ["B4", 0.5], ["A4", 0.5], ["G4", 1.5], ["-", 0.5]]
-      },
-      {
-        chord: ["C3", "G3", "C4", "E4"],
-        melody: [["E5", 0.5], ["D5", 0.5], ["C5", 0.5], ["D5", 0.5], ["C5", 0.5], ["A4", 0.5], ["G4", 0.5], ["A4", 0.5]]
-      },
-      {
-        chord: ["A3", "C4", "E4", "A4"],
-        melody: [["C5", 0.5], ["B4", 1.5], ["-", 0.5], ["A4", 0.5], ["G4", 0.5], ["A4", 0.5]]
-      },
-      {
-        chord: ["F3", "A3", "C4", "F4"],
-        melody: [["C5", 0.5], ["B4", 0.5], ["A4", 0.5], ["G4", 0.5], ["E4", 0.5], ["G4", 0.5], ["A4", 0.5], ["G4", 0.5]]
-      },
-      {
-        chord: ["G3", "B3", "D4", "G4"],
-        melody: [["E4", 0.5], ["G4", 0.5], ["A4", 0.5], ["G4", 0.5], ["C5", 1.5], ["-", 0.5]]
-      }
-    ]
-  }
-];
-
-export const BOLLYWOOD_SONGS: BollywoodSongMeta[] = BOLLYWOOD_ARRANGEMENTS.map(
-  ({ id, title, subtitle, mood }) => ({ id, title, subtitle, mood })
-);
+// Smooth, continuous instrumental arrangement of "Kaun Tujhe" (Palak Muchhal / Amaal Mallik)
+const KAUN_TUJHE_ARRANGEMENT: BollywoodSongArrangement = {
+  id: "kaun-tujhe",
+  title: "Kaun Tujhe",
+  bpm: 74,
+  bars: [
+    // Intro sigh
+    {
+      chord: ["A3", "E4", "A4", "C5"],
+      melody: [["E4", 1], ["A4", 1], ["B4", 1], ["C5", 1]]
+    },
+    {
+      chord: ["F3", "C4", "F4", "A4"],
+      melody: [["B4", 1], ["A4", 1], ["G4", 1], ["E4", 1]]
+    },
+    // Tu aata hai seene mein, jab jab saansein bharti hoon
+    {
+      chord: ["A3", "E4", "A4", "C5"],
+      melody: [["E4", 0.5], ["A4", 0.5], ["B4", 0.5], ["C5", 0.5], ["B4", 0.5], ["A4", 0.5], ["A4", 1.0]]
+    },
+    {
+      chord: ["G3", "B3", "D4", "G4"],
+      melody: [["E4", 0.5], ["A4", 0.5], ["B4", 0.5], ["C5", 0.5], ["B4", 0.5], ["A4", 0.5], ["G4", 1.0]]
+    },
+    // Tere dil ki galiyon se, main har roz guzarti hoon
+    {
+      chord: ["F3", "C4", "F4", "A4"],
+      melody: [["G4", 0.5], ["A4", 0.5], ["B4", 0.5], ["A4", 0.5], ["G4", 0.5], ["F4", 0.5], ["E4", 1.0]]
+    },
+    {
+      chord: ["E3", "B3", "E4", "G4"],
+      melody: [["D4", 0.5], ["E4", 0.5], ["F4", 0.5], ["G4", 0.5], ["F4", 0.5], ["E4", 0.5], ["E4", 1.0]]
+    },
+    // Hawa ke jaise chalta hai tu, main ret jaisi udti hoon
+    {
+      chord: ["F3", "C4", "F4", "A4"],
+      melody: [["A4", 0.5], ["B4", 0.5], ["C5", 0.5], ["C5", 0.5], ["D5", 0.5], ["C5", 0.5], ["B4", 0.5], ["A4", 0.5]]
+    },
+    {
+      chord: ["G3", "B3", "D4", "G4"],
+      melody: [["A4", 0.5], ["B4", 0.5], ["C5", 0.5], ["B4", 0.5], ["A4", 0.5], ["G4", 0.5], ["A4", 1.0]]
+    },
+    // Kaun tujhe yun pyaar karega, jaise main karti hoon (1st)
+    {
+      chord: ["A3", "E4", "A4", "C5"],
+      melody: [["A4", 1.0], ["B4", 0.5], ["C5", 1.0], ["C5", 0.5], ["D5", 1.0]]
+    },
+    {
+      chord: ["F3", "C4", "F4", "A4"],
+      melody: [["C5", 0.5], ["B4", 0.5], ["A4", 1.5], ["G4", 0.75], ["A4", 0.75]]
+    },
+    {
+      chord: ["G3", "B3", "D4", "G4"],
+      melody: [["B4", 0.5], ["C5", 0.5], ["B4", 0.5], ["G4", 2.5]]
+    },
+    // Kaun tujhe yun pyaar karega, jaise main karti hoon (2nd)
+    {
+      chord: ["A3", "E4", "A4", "C5"],
+      melody: [["A4", 1.0], ["B4", 0.5], ["C5", 1.0], ["C5", 0.5], ["D5", 1.0]]
+    },
+    {
+      chord: ["F3", "C4", "F4", "A4"],
+      melody: [["C5", 0.5], ["B4", 0.5], ["A4", 1.5], ["G4", 0.75], ["A4", 0.75]]
+    },
+    {
+      chord: ["A3", "E4", "A4", "C5"],
+      melody: [["B4", 0.5], ["B4", 0.5], ["G4", 0.5], ["A4", 2.5]]
+    },
+    // Post-chorus legato bridge
+    {
+      chord: ["C3", "G3", "C4", "E4"],
+      melody: [["C5", 1.0], ["B4", 0.5], ["A4", 1.5], ["G4", 1.0]]
+    },
+    {
+      chord: ["F3", "C4", "F4", "A4"],
+      melody: [["A4", 1.0], ["G4", 0.5], ["F4", 1.5], ["E4", 1.0]]
+    },
+    {
+      chord: ["D3", "A3", "D4", "F4"],
+      melody: [["F4", 0.5], ["G4", 0.5], ["A4", 1.0], ["G4", 0.5], ["F4", 0.5], ["E4", 1.0]]
+    },
+    {
+      chord: ["A3", "E4", "A4", "C5"],
+      melody: [["E4", 2.5], ["A4", 1.5]]
+    }
+  ]
+};
 
 const BLUSH_SCALE = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5];
 
@@ -456,31 +141,14 @@ class RomanticBollywoodSoundEngine {
   private noiseBuffer: AudioBuffer | null = null;
   private timer: number | null = null;
 
-  private songIndex = 0;
   private barIdx = 0;
-  private noteIdx = 0;
-  private cycleCount = 0;
-  private autoCycle = true;
+  private nextBarTime = 0;
 
   private customAudioUrl = "";
-  private customAudioTitle = "";
   private customAudioEl: HTMLAudioElement | null = null;
-
-  private listeners = new Set<() => void>();
 
   public isMusicPlaying = false;
   public isMuted = false;
-
-  private notify() {
-    this.listeners.forEach((fn) => fn());
-  }
-
-  public subscribe(listener: () => void): () => void {
-    this.listeners.add(listener);
-    return () => {
-      this.listeners.delete(listener);
-    };
-  }
 
   public configure(opts: {
     songId?: BollywoodSongId;
@@ -488,72 +156,11 @@ class RomanticBollywoodSoundEngine {
     customAudioUrl?: string;
     customAudioTitle?: string;
   }) {
-    if (opts.songId) {
-      const idx = BOLLYWOOD_ARRANGEMENTS.findIndex((s) => s.id === opts.songId);
-      if (idx >= 0) this.songIndex = idx;
-    }
-    if (typeof opts.autoCycle === "boolean") {
-      this.autoCycle = opts.autoCycle;
-    }
     const nextUrl = (opts.customAudioUrl ?? "").trim();
-    this.customAudioTitle = (opts.customAudioTitle ?? "").trim();
     if (nextUrl !== this.customAudioUrl) {
       this.teardownCustomAudio();
       this.customAudioUrl = nextUrl;
     }
-    this.notify();
-  }
-
-  public isAutoCycleEnabled(): boolean {
-    return this.autoCycle;
-  }
-
-  public setAutoCycle(enabled: boolean) {
-    this.autoCycle = enabled;
-    this.notify();
-  }
-
-  public getCurrentSong(): { id: BollywoodSongId | "custom"; title: string; subtitle: string; mood: string } {
-    if (this.customAudioUrl) {
-      return {
-        id: "custom",
-        title: this.customAudioTitle || "Our Song",
-        subtitle: "Personal Bollywood Track",
-        mood: "Custom love song"
-      };
-    }
-    const s = BOLLYWOOD_ARRANGEMENTS[this.songIndex] ?? BOLLYWOOD_ARRANGEMENTS[0];
-    return { id: s.id, title: s.title, subtitle: s.subtitle, mood: s.mood };
-  }
-
-  public setSong(songId: BollywoodSongId, restartIfPlaying = true): boolean {
-    const idx = BOLLYWOOD_ARRANGEMENTS.findIndex((s) => s.id === songId);
-    if (idx < 0) return false;
-
-    const wasPlaying = this.isMusicPlaying;
-    this.teardownCustomAudio();
-    this.customAudioUrl = "";
-    this.songIndex = idx;
-    this.barIdx = 0;
-    this.noteIdx = 0;
-    this.cycleCount = 0;
-
-    if (wasPlaying && restartIfPlaying) {
-      this.clearMusicTimer();
-      this.resetMusicBus();
-      this.scheduleNextMelodyNote();
-    } else if (!wasPlaying) {
-      if (this.isMuted) this.setMuted(false);
-      this.startMusic();
-    }
-    this.notify();
-    return true;
-  }
-
-  public nextSong() {
-    const nextIdx = (this.songIndex + 1) % BOLLYWOOD_ARRANGEMENTS.length;
-    this.setSong(BOLLYWOOD_ARRANGEMENTS[nextIdx].id, true);
-    return this.getCurrentSong();
   }
 
   private ensureContext(): AudioContext | null {
@@ -568,23 +175,23 @@ class RomanticBollywoodSoundEngine {
       this.masterGain.gain.value = this.isMuted ? 0 : 0.85;
       this.masterGain.connect(this.ctx.destination);
 
-      // Warm felt-piano lowpass bus so background music stays cozy & never shrill
+      // Warm lowpass filter so instruments sound smooth, mellow, and never shrill
       this.musicWarmFilter = this.ctx.createBiquadFilter();
       this.musicWarmFilter.type = "lowpass";
-      this.musicWarmFilter.frequency.value = 1250;
-      this.musicWarmFilter.Q.value = 0.5;
+      this.musicWarmFilter.frequency.value = 1350;
+      this.musicWarmFilter.Q.value = 0.45;
       this.musicWarmFilter.connect(this.masterGain);
 
-      // Dark, cozy hall reverb for soft romantic ambiance
+      // Lush, dark acoustic hall reverb for seamless legato flow
       const delay = this.ctx.createDelay(1.2);
-      delay.delayTime.value = 0.42;
+      delay.delayTime.value = 0.38;
       const feedback = this.ctx.createGain();
-      feedback.gain.value = 0.34;
+      feedback.gain.value = 0.36;
       const wetFilter = this.ctx.createBiquadFilter();
       wetFilter.type = "lowpass";
-      wetFilter.frequency.value = 920;
+      wetFilter.frequency.value = 950;
       const wetGain = this.ctx.createGain();
-      wetGain.gain.value = 0.38;
+      wetGain.gain.value = 0.42;
 
       this.reverbBus = this.ctx.createGain();
       this.reverbBus.connect(delay);
@@ -621,7 +228,7 @@ class RomanticBollywoodSoundEngine {
 
     if (this.reverbBus) {
       const send = this.ctx.createGain();
-      send.gain.setValueAtTime(0.45, now);
+      send.gain.setValueAtTime(0.48, now);
       bus.connect(send);
       send.connect(this.reverbBus);
       this.musicReverbSend = send;
@@ -629,10 +236,6 @@ class RomanticBollywoodSoundEngine {
     this.musicBus = bus;
   }
 
-  /**
-   * Swap the musicBus node with a soft fade-out so pausing or switching songs
-   * cleanly silences any already-scheduled bar chords without cutting off SFX.
-   */
   private resetMusicBus() {
     if (!this.ctx || !this.musicWarmFilter) return;
     const prev = this.musicBus;
@@ -640,7 +243,7 @@ class RomanticBollywoodSoundEngine {
     const now = this.ctx.currentTime;
     if (prev) {
       prev.gain.setValueAtTime(prev.gain.value, now);
-      prev.gain.linearRampToValueAtTime(0.0001, now + 0.06);
+      prev.gain.linearRampToValueAtTime(0.0001, now + 0.08);
       window.setTimeout(() => {
         try {
           prev.disconnect();
@@ -648,7 +251,7 @@ class RomanticBollywoodSoundEngine {
         } catch {
           // ignore already-disconnected node
         }
-      }, 90);
+      }, 110);
     }
     this.connectNewMusicBus();
   }
@@ -687,7 +290,8 @@ class RomanticBollywoodSoundEngine {
       }
     }
     if (this.isMusicPlaying && !this.isMuted && ctx.state === "running" && this.timer === null) {
-      this.scheduleNextMelodyNote();
+      this.nextBarTime = ctx.currentTime + 0.06;
+      this.scheduleLookahead();
     }
   }
 
@@ -707,90 +311,193 @@ class RomanticBollywoodSoundEngine {
   }
 
   /**
-   * Warm pure-sine ambient pad with slow breathing swell so harmony feels like a soft cloud.
+   * Smooth sustained string-pad chords with overlapping crossfades (no beat plucks).
    */
-  private playVelvetPad(freqs: number[], durationSec: number) {
+  private scheduleStringPad(freqs: number[], startTime: number, barDurationSec: number) {
     if (!this.ctx || !this.musicBus || this.isMuted) return;
-    const now = this.ctx.currentTime;
+
+    const fadeIn = Math.min(0.95, barDurationSec * 0.3);
+    const fadeOut = 1.15;
+    const endTime = startTime + barDurationSec + fadeOut;
 
     const padGain = this.ctx.createGain();
-    padGain.gain.setValueAtTime(0.0001, now);
-    padGain.gain.linearRampToValueAtTime(0.017, now + Math.min(1.2, durationSec * 0.35));
-    padGain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec + 0.6);
+    padGain.gain.setValueAtTime(0.0001, startTime);
+    padGain.gain.linearRampToValueAtTime(0.017, startTime + fadeIn);
+    padGain.gain.setValueAtTime(0.016, startTime + barDurationSec);
+    padGain.gain.exponentialRampToValueAtTime(0.0001, endTime);
     padGain.connect(this.musicBus);
 
     for (const freq of freqs) {
       const osc = this.ctx.createOscillator();
       osc.type = "sine";
-      osc.frequency.setValueAtTime(freq, now);
+      osc.frequency.setValueAtTime(freq, startTime);
       osc.connect(padGain);
-      osc.start(now);
-      osc.stop(now + durationSec + 0.65);
+      osc.start(startTime);
+      osc.stop(endTime + 0.05);
     }
+
+    // Warm sustained cello/bass root one octave lower for full acoustic depth
+    const rootFreq = freqs[0] >= 160 ? freqs[0] * 0.5 : freqs[0];
+    const bassOsc = this.ctx.createOscillator();
+    const bassGain = this.ctx.createGain();
+    bassOsc.type = "sine";
+    bassOsc.frequency.setValueAtTime(rootFreq, startTime);
+    bassGain.gain.setValueAtTime(0.0001, startTime);
+    bassGain.gain.linearRampToValueAtTime(0.018, startTime + fadeIn);
+    bassGain.gain.setValueAtTime(0.016, startTime + barDurationSec);
+    bassGain.gain.exponentialRampToValueAtTime(0.0001, endTime);
+    bassOsc.connect(bassGain);
+    bassGain.connect(this.musicBus);
+    bassOsc.start(startTime);
+    bassOsc.stop(endTime + 0.05);
   }
 
   /**
-   * Sparse, slow floating harp/piano accompaniment note (1 per beat, soft attack).
+   * Smooth legato flute/strings lead voice:
+   * steady ADSR hold across the note duration + soft release overlap so notes glide seamlessly.
    */
-  private playFloatingChordNote(freq: number, startTime: number, duration = 1.9) {
+  private scheduleLegatoLead(freq: number, startTime: number, noteDurationSec: number) {
     if (!this.ctx || !this.musicBus || this.isMuted) return;
-    const osc = this.ctx.createOscillator();
-    const gain = this.ctx.createGain();
 
-    osc.type = "sine";
-    osc.frequency.setValueAtTime(freq, startTime);
+    const attack = Math.min(0.095, noteDurationSec * 0.28);
+    const release = 0.34;
+    const stopTime = startTime + noteDurationSec + release;
 
-    gain.gain.setValueAtTime(0.0001, startTime);
-    gain.gain.linearRampToValueAtTime(0.014, startTime + 0.055);
-    gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+    // Warm sine + low-passed triangle blend for acoustic flute/violin richness
+    const oscSine = this.ctx.createOscillator();
+    const oscWarm = this.ctx.createOscillator();
+    const warmGain = this.ctx.createGain();
+    const voiceFilter = this.ctx.createBiquadFilter();
+    const env = this.ctx.createGain();
 
-    osc.connect(gain);
-    gain.connect(this.musicBus);
+    oscSine.type = "sine";
+    oscSine.frequency.setValueAtTime(freq, startTime);
 
-    osc.start(startTime);
-    osc.stop(startTime + duration + 0.06);
+    oscWarm.type = "triangle";
+    oscWarm.frequency.setValueAtTime(freq, startTime);
+    warmGain.gain.setValueAtTime(0.22, startTime);
+
+    voiceFilter.type = "lowpass";
+    voiceFilter.frequency.setValueAtTime(1080, startTime);
+
+    env.gain.setValueAtTime(0.0001, startTime);
+    env.gain.linearRampToValueAtTime(0.036, startTime + attack);
+    env.gain.linearRampToValueAtTime(0.031, startTime + noteDurationSec);
+    env.gain.exponentialRampToValueAtTime(0.0001, stopTime);
+
+    oscSine.connect(voiceFilter);
+    oscWarm.connect(warmGain);
+    warmGain.connect(voiceFilter);
+    voiceFilter.connect(env);
+    env.connect(this.musicBus);
+
+    oscSine.start(startTime);
+    oscWarm.start(startTime);
+    oscSine.stop(stopTime + 0.05);
+    oscWarm.stop(stopTime + 0.05);
   }
 
-  /**
-   * Soothing felt-piano / warm acoustic key voice:
-   * soft pillowy attack (no ping/click), pure sine warmth + subtle octave body.
-   */
-  private playSoothingFeltNote(freq: number, durationSec: number) {
-    if (!this.ctx || !this.musicBus || this.isMuted) return;
-    const now = this.ctx.currentTime;
-    const release = Math.max(0.95, durationSec * 1.45);
+  private scheduleBar(bar: SongBar, barStartTime: number, beatSec: number) {
+    const chordFreqs = bar.chord.map(noteToFreq);
+    this.scheduleStringPad(chordFreqs, barStartTime, beatSec * 4);
 
-    const oscMain = this.ctx.createOscillator();
-    const envMain = this.ctx.createGain();
-
-    oscMain.type = "sine";
-    oscMain.frequency.setValueAtTime(freq, now);
-
-    envMain.gain.setValueAtTime(0.0001, now);
-    envMain.gain.linearRampToValueAtTime(0.044, now + 0.048);
-    envMain.gain.exponentialRampToValueAtTime(0.0001, now + release);
-
-    oscMain.connect(envMain);
-    envMain.connect(this.musicBus);
-
-    oscMain.start(now);
-    oscMain.stop(now + release + 0.08);
-
-    // Subtle warm sub-octave body for acoustic felt-piano richness
-    if (freq >= 250) {
-      const oscBody = this.ctx.createOscillator();
-      const envBody = this.ctx.createGain();
-      oscBody.type = "sine";
-      oscBody.frequency.setValueAtTime(freq * 0.5, now);
-      envBody.gain.setValueAtTime(0.0001, now);
-      envBody.gain.linearRampToValueAtTime(0.009, now + 0.06);
-      envBody.gain.exponentialRampToValueAtTime(0.0001, now + Math.min(1.4, release * 0.8));
-      oscBody.connect(envBody);
-      envBody.connect(this.musicBus);
-      oscBody.start(now);
-      oscBody.stop(now + Math.min(1.45, release * 0.85));
+    let beatCursor = 0;
+    for (const [noteName, beats] of bar.melody) {
+      if (noteName !== "-") {
+        this.scheduleLegatoLead(
+          noteToFreq(noteName),
+          barStartTime + beatCursor * beatSec,
+          beats * beatSec
+        );
+      }
+      beatCursor += beats;
     }
   }
+
+  private scheduleLookahead() {
+    if (!this.isMusicPlaying || !this.ctx || this.ctx.state !== "running") return;
+
+    const beatSec = 60 / KAUN_TUJHE_ARRANGEMENT.bpm;
+    const barDurationSec = beatSec * 4;
+    const lookaheadSec = 0.35;
+
+    while (this.nextBarTime < this.ctx.currentTime + lookaheadSec) {
+      if (!this.isMuted) {
+        const bar =
+          KAUN_TUJHE_ARRANGEMENT.bars[this.barIdx % KAUN_TUJHE_ARRANGEMENT.bars.length];
+        this.scheduleBar(bar, this.nextBarTime, beatSec);
+      }
+      this.nextBarTime += barDurationSec;
+      this.barIdx = (this.barIdx + 1) % KAUN_TUJHE_ARRANGEMENT.bars.length;
+    }
+
+    this.timer = window.setTimeout(() => {
+      this.scheduleLookahead();
+    }, 180);
+  }
+
+  private playCustomAudio(): boolean {
+    if (!this.customAudioUrl) return false;
+    if (!this.customAudioEl) {
+      const audio = new Audio(this.customAudioUrl);
+      audio.loop = true;
+      audio.volume = 0.65;
+      audio.muted = this.isMuted;
+      this.customAudioEl = audio;
+    }
+    this.customAudioEl.muted = this.isMuted;
+    void this.customAudioEl.play().catch(() => {
+      // Browser autoplay policy will allow play on first user gesture
+    });
+    return true;
+  }
+
+  public startMusic(): boolean {
+    if (this.customAudioUrl) {
+      this.isMusicPlaying = true;
+      this.playCustomAudio();
+      return true;
+    }
+    const ctx = this.ensureContext();
+    if (!ctx) return false;
+    if (this.isMusicPlaying) {
+      if (this.timer === null && ctx.state === "running") {
+        this.nextBarTime = ctx.currentTime + 0.06;
+        this.scheduleLookahead();
+      }
+      return true;
+    }
+    this.isMusicPlaying = true;
+    this.clearMusicTimer();
+    this.resetMusicBus();
+    this.nextBarTime = ctx.currentTime + 0.06;
+    if (ctx.state === "running") {
+      this.scheduleLookahead();
+    }
+    return true;
+  }
+
+  public stopMusic() {
+    this.isMusicPlaying = false;
+    this.clearMusicTimer();
+    this.resetMusicBus();
+    if (this.customAudioEl) {
+      this.customAudioEl.pause();
+    }
+  }
+
+  public toggleMusic(): boolean {
+    if (this.isMusicPlaying) {
+      this.stopMusic();
+      return false;
+    }
+    if (this.isMuted) this.setMuted(false);
+    return this.startMusic();
+  }
+
+  /* ==========================================================
+     INTERACTIVE ROMANTIC & NEW YEAR CELEBRATION SFX
+     ========================================================== */
 
   private playHarpBellNote(freq: number, peak = 0.032, duration = 1.9, shimmer = false) {
     if (!this.ctx || !this.masterGain || this.isMuted) return;
@@ -825,120 +532,13 @@ class RomanticBollywoodSoundEngine {
     overtone.stop(now + duration + 0.05);
   }
 
-  private triggerBarAccompaniment(bar: SongBar, beatSec: number) {
-    if (!this.ctx || !this.musicBus || this.isMuted) return;
-    const chordFreqs = bar.chord.map(noteToFreq);
-    this.playVelvetPad(chordFreqs, beatSec * 4);
-
-    // Slow, soothing 4-beat floating accompaniment (one gentle note per beat)
-    const now = this.ctx.currentTime;
-    chordFreqs.forEach((freq, beatIdx) => {
-      this.playFloatingChordNote(freq, now + beatIdx * beatSec, beatSec * 2.1);
-    });
-  }
-
-  private scheduleNextMelodyNote() {
-    if (!this.isMusicPlaying) return;
-
-    const song = BOLLYWOOD_ARRANGEMENTS[this.songIndex] ?? BOLLYWOOD_ARRANGEMENTS[0];
-    const beatSec = 60 / song.bpm;
-    const bar = song.bars[this.barIdx % song.bars.length];
-    const [noteName, beats] = bar.melody[this.noteIdx];
-    const stepMs = Math.max(100, Math.round(beats * beatSec * 1000));
-
-    if (!this.isMuted && this.ctx && this.ctx.state === "running") {
-      if (this.noteIdx === 0) {
-        this.triggerBarAccompaniment(bar, beatSec);
-      }
-      if (noteName !== "-") {
-        this.playSoothingFeltNote(noteToFreq(noteName), beats * beatSec);
-      }
-    }
-
-    this.noteIdx += 1;
-    if (this.noteIdx >= bar.melody.length) {
-      this.noteIdx = 0;
-      this.barIdx += 1;
-      if (this.barIdx >= song.bars.length) {
-        this.barIdx = 0;
-        this.cycleCount += 1;
-        if (this.autoCycle && this.cycleCount >= 2) {
-          this.cycleCount = 0;
-          this.songIndex = (this.songIndex + 1) % BOLLYWOOD_ARRANGEMENTS.length;
-          this.notify();
-        }
-      }
-    }
-
-    this.timer = window.setTimeout(() => {
-      this.scheduleNextMelodyNote();
-    }, stepMs);
-  }
-
-  private playCustomAudio(): boolean {
-    if (!this.customAudioUrl) return false;
-    if (!this.customAudioEl) {
-      const audio = new Audio(this.customAudioUrl);
-      audio.loop = true;
-      audio.volume = 0.65;
-      audio.muted = this.isMuted;
-      this.customAudioEl = audio;
-    }
-    this.customAudioEl.muted = this.isMuted;
-    void this.customAudioEl.play().catch(() => {
-      // Browser autoplay policy will allow play on first user gesture
-    });
-    return true;
-  }
-
-  public startMusic(): boolean {
-    if (this.isMusicPlaying) return true;
-    if (this.customAudioUrl) {
-      this.isMusicPlaying = true;
-      this.playCustomAudio();
-      this.notify();
-      return true;
-    }
-    const ctx = this.ensureContext();
-    if (!ctx) return false;
-    this.isMusicPlaying = true;
-    this.clearMusicTimer();
-    this.resetMusicBus();
-    this.scheduleNextMelodyNote();
-    this.notify();
-    return true;
-  }
-
-  public stopMusic() {
-    this.isMusicPlaying = false;
-    this.clearMusicTimer();
-    this.resetMusicBus();
-    if (this.customAudioEl) {
-      this.customAudioEl.pause();
-    }
-    this.notify();
-  }
-
-  public toggleMusic(): boolean {
-    if (this.isMusicPlaying) {
-      this.stopMusic();
-      return false;
-    }
-    if (this.isMuted) this.setMuted(false);
-    return this.startMusic();
-  }
-
-  /* ==========================================================
-     INTERACTIVE ROMANTIC & NEW YEAR CELEBRATION SFX
-     ========================================================== */
-
   public playBlushTap(stepIndex: number) {
     const ctx = this.ensureContext();
     if (!ctx || this.isMuted) return;
     const base = BLUSH_SCALE[stepIndex % BLUSH_SCALE.length];
-    this.playHarpBellNote(base, 0.036, 1.4, true);
+    this.playHarpBellNote(base, 0.034, 1.4, true);
     window.setTimeout(() => {
-      this.playHarpBellNote(base * 1.5, 0.018, 1.2, false);
+      this.playHarpBellNote(base * 1.5, 0.016, 1.2, false);
     }, 95);
   }
 
@@ -948,7 +548,7 @@ class RomanticBollywoodSoundEngine {
     const fanfare = [523.25, 659.25, 783.99, 987.77, 1046.5, 1318.51];
     fanfare.forEach((freq, i) => {
       window.setTimeout(() => {
-        this.playHarpBellNote(freq, 0.036, 2.3, i >= 3);
+        this.playHarpBellNote(freq, 0.034, 2.3, i >= 3);
       }, i * 95);
     });
   }

@@ -46,9 +46,9 @@ export const SITE_CONFIG: GiftConfig = {
 
   // 3B. HINDI BOLLYWOOD ROMANTIC BACKGROUND MUSIC
   music: {
-    defaultSong: "midnight-medley", // "midnight-medley" (Soothing Mix) | "raabta" | "tum-hi-ho" | "pehla-nasha" | "tera-ban-jaunga" | "kal-ho-naa-ho" | "kesariya"
-    autoCycle: true, // Smoothly transitions through the Bollywood romantic playlist
-    customAudioUrl: "", // Optional: import an .mp3 into INFO CHANGE/ and pass it here to play your own song file
+    defaultSong: "kaun-tujhe", // "kaun-tujhe" (Palak Muchhal) | "midnight-medley" | "raabta" | "tum-hi-ho" | "pehla-nasha" | "tera-ban-jaunga" | "kal-ho-naa-ho" | "kesariya"
+    autoCycle: false, // Set true to cycle through the full Bollywood romantic playlist
+    customAudioUrl: "", // Optional: import Palak Muchhal's .mp3 into INFO CHANGE/ and pass it here to play the original vocal track
     customAudioTitle: ""
   },
 
