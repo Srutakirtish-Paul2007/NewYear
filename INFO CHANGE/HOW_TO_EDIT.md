@@ -7,7 +7,7 @@ Open **[`customize.ts`](./customize.ts)** in VS Code, edit anything you like, an
 - **Names & Countdown**: `herName`, `yourName`, `targetDate`
 - **Design & Theme**: `theme` (`"midnight"`, `"rose"`, `"aurora"`, `"velvet"`, `"lavender"`), `customAccent`, `fontStyle`, `heroLayout`, `surfaceStyle`, `fireworkMode`
 - **Blush Prompt & "Plz Plz Plz" / "Finally, I got you!"**: `teaseGate`
-- **Background Music (Kaun Tujhe)**: Uses the built-in soothing instrumental by default, or set `music.customAudioUrl` in `customize.ts` to play your own `.mp3` file
+- **Background Music (Khat — Navjot Ahuja)**: Uses the built-in soothing instrumental by default, or set `music.customAudioUrl` in `customize.ts` to play your own `.mp3` file
 - **Love Letter, Keepsakes & Gallery**: `letterHeading`, `letterBody`, `reasons`, `memories`
 
 When `npm run dev` is running, saving `customize.ts` updates the live website immediately!

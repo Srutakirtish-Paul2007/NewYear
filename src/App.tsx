@@ -67,10 +67,10 @@ export default function App() {
   const skyRef = useRef<SkyCanvasHandle | null>(null);
   const userPausedRef = useRef(false);
 
-  // Configure Kaun Tujhe instrumental & start music on load
+  // Configure Khat (Navjot Ahuja) instrumental & start music on load
   useEffect(() => {
     soundEngine.configure({
-      songId: SITE_CONFIG.music?.defaultSong ?? "kaun-tujhe",
+      songId: SITE_CONFIG.music?.defaultSong ?? "khat",
       customAudioUrl: SITE_CONFIG.music?.customAudioUrl,
       customAudioTitle: SITE_CONFIG.music?.customAudioTitle
     });

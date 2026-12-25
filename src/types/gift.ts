@@ -8,7 +8,7 @@ export type PortraitMode = "dotted" | "blend" | "photo" | "moon";
 export type DotDensity = "fine" | "balanced" | "dreamy";
 export type DotPalette = "starlight-gold" | "rose-constellation" | "true-color-glow";
 
-export type BollywoodSongId = "kaun-tujhe";
+export type BollywoodSongId = "khat";
 
 export interface MusicConfig {
   defaultSong: BollywoodSongId;

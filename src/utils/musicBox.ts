@@ -41,90 +41,81 @@ function noteToFreq(note: string): number {
   return 440 * Math.pow(2, (midi - 69) / 12);
 }
 
-// Smooth, continuous instrumental arrangement of "Kaun Tujhe" (Palak Muchhal / Amaal Mallik)
-const KAUN_TUJHE_ARRANGEMENT: BollywoodSongArrangement = {
-  id: "kaun-tujhe",
-  title: "Kaun Tujhe",
-  bpm: 74,
+// Smooth, continuous acoustic instrumental arrangement of "Khat" (Navjot Ahuja) in E Major
+const KHAT_ARRANGEMENT: BollywoodSongArrangement = {
+  id: "khat",
+  title: "Khat",
+  bpm: 90,
   bars: [
-    // Intro sigh
+    // Intro
     {
-      chord: ["A3", "E4", "A4", "C5"],
-      melody: [["E4", 1], ["A4", 1], ["B4", 1], ["C5", 1]]
+      chord: ["C#3", "G#3", "C#4", "E4"],
+      melody: [["G#4", 1], ["B4", 1], ["C#5", 1], ["B4", 1]]
     },
     {
-      chord: ["F3", "C4", "F4", "A4"],
-      melody: [["B4", 1], ["A4", 1], ["G4", 1], ["E4", 1]]
+      chord: ["E3", "B3", "E4", "G#4"],
+      melody: [["A4", 1], ["G#4", 1], ["F#4", 1], ["E4", 1]]
     },
-    // Tu aata hai seene mein, jab jab saansein bharti hoon
+    // Kaagaz ke phool laau tere liye / Khat likhu tere liye
     {
-      chord: ["A3", "E4", "A4", "C5"],
-      melody: [["E4", 0.5], ["A4", 0.5], ["B4", 0.5], ["C5", 0.5], ["B4", 0.5], ["A4", 0.5], ["A4", 1.0]]
-    },
-    {
-      chord: ["G3", "B3", "D4", "G4"],
-      melody: [["E4", 0.5], ["A4", 0.5], ["B4", 0.5], ["C5", 0.5], ["B4", 0.5], ["A4", 0.5], ["G4", 1.0]]
-    },
-    // Tere dil ki galiyon se, main har roz guzarti hoon
-    {
-      chord: ["F3", "C4", "F4", "A4"],
-      melody: [["D4", 0.5], ["E4", 0.5], ["F4", 0.5], ["G4", 0.5], ["F4", 0.5], ["E4", 0.5], ["D4", 0.5], ["E4", 0.5]]
+      chord: ["C#3", "G#3", "C#4", "E4"],
+      melody: [["B4", 0.5], ["C#5", 0.5], ["B4", 0.5], ["A4", 0.5], ["G#4", 0.5], ["A4", 0.5], ["G#4", 0.5], ["A4", 0.5]]
     },
     {
-      chord: ["E3", "B3", "E4", "G4"],
-      melody: [["D4", 0.5], ["E4", 0.5], ["F4", 0.5], ["G4", 0.5], ["F4", 0.5], ["E4", 0.5], ["E4", 1.0]]
-    },
-    // Hawa ke jaise chalta hai tu, main ret jaisi udti hoon
-    {
-      chord: ["F3", "C4", "F4", "A4"],
-      melody: [["A4", 0.5], ["B4", 0.5], ["C5", 0.5], ["C5", 0.5], ["D5", 0.5], ["C5", 0.5], ["B4", 0.5], ["A4", 0.5]]
+      chord: ["E3", "B3", "E4", "G#4"],
+      melody: [["G#4", 0.5], ["E4", 0.5], ["A4", 0.5], ["G#4", 1.0], ["G#4", 0.5], ["A4", 0.5], ["G#4", 0.5]]
     },
     {
-      chord: ["G3", "B3", "D4", "G4"],
-      melody: [["A4", 0.5], ["B4", 0.5], ["C5", 0.5], ["B4", 0.5], ["A4", 0.5], ["G4", 0.5], ["A4", 1.0]]
+      chord: ["B2", "F#3", "B3", "D#4"],
+      melody: [["G#4", 0.5], ["F#4", 0.5], ["E4", 0.5], ["A4", 0.5], ["G#4", 0.5], ["F#4", 1.5]]
     },
-    // Kaun tujhe yun pyaar karega, jaise main karti hoon (1st)
+    // Main khuda me maanu nahi / Par maangu dua tere liye
     {
-      chord: ["A3", "E4", "A4", "C5"],
-      melody: [["A4", 1.0], ["B4", 0.5], ["C5", 1.0], ["C5", 0.5], ["D5", 1.0]]
-    },
-    {
-      chord: ["F3", "C4", "F4", "A4"],
-      melody: [["C5", 0.5], ["B4", 0.5], ["A4", 1.5], ["G4", 0.75], ["A4", 0.75]]
+      chord: ["E3", "B3", "E4", "G#4"],
+      melody: [["E4", 0.5], ["F#4", 0.5], ["F#4", 0.5], ["E4", 0.5], ["F#4", 0.5], ["E4", 0.5], ["D#4", 0.5], ["E4", 0.5]]
     },
     {
-      chord: ["G3", "B3", "D4", "G4"],
-      melody: [["B4", 0.5], ["C5", 0.5], ["B4", 0.5], ["G4", 2.5]]
-    },
-    // Kaun tujhe yun pyaar karega, jaise main karti hoon (2nd)
-    {
-      chord: ["A3", "E4", "A4", "C5"],
-      melody: [["A4", 1.0], ["B4", 0.5], ["C5", 1.0], ["C5", 0.5], ["D5", 1.0]]
+      chord: ["B2", "F#3", "B3", "D#4"],
+      melody: [["F#4", 1.0], ["B4", 0.5], ["B4", 0.5], ["C#5", 0.5], ["B4", 0.5], ["G#4", 0.5], ["F#4", 0.5]]
     },
     {
-      chord: ["F3", "C4", "F4", "A4"],
-      melody: [["C5", 0.5], ["B4", 0.5], ["A4", 1.5], ["G4", 0.75], ["A4", 0.75]]
+      chord: ["E3", "B3", "E4", "G#4"],
+      melody: [["E4", 0.5], ["A4", 0.5], ["G#4", 2.0], ["E4", 1.0]]
+    },
+    // Tere liye ghar banaau / Deewaarein neele rang se sajaau
+    {
+      chord: ["A2", "E3", "A3", "C#4"],
+      melody: [["G#4", 0.5], ["B4", 0.5], ["C#5", 0.5], ["B4", 0.5], ["C#5", 0.5], ["B4", 0.5], ["C#5", 0.5], ["B4", 0.5]]
     },
     {
-      chord: ["A3", "E4", "A4", "C5"],
-      melody: [["B4", 0.5], ["A4", 0.5], ["G4", 0.5], ["A4", 2.5]]
-    },
-    // Post-chorus legato bridge
-    {
-      chord: ["C3", "G3", "C4", "E4"],
-      melody: [["C5", 1.0], ["B4", 0.5], ["A4", 1.5], ["G4", 1.0]]
+      chord: ["E3", "B3", "E4", "G#4"],
+      melody: [["G#4", 0.5], ["F#4", 0.5], ["G#4", 1.5], ["G#4", 0.5], ["B4", 0.5], ["C#5", 0.5]]
     },
     {
-      chord: ["F3", "C4", "F4", "A4"],
-      melody: [["A4", 1.0], ["G4", 0.5], ["F4", 1.5], ["E4", 1.0]]
+      chord: ["A2", "E3", "A3", "C#4"],
+      melody: [["B4", 0.5], ["C#5", 0.5], ["C#5", 0.5], ["B4", 0.5], ["C#5", 0.5], ["B4", 0.5], ["G#4", 0.5], ["F#4", 0.5]]
+    },
+    // Pasand hai tumhein maloom hai, tumne bataya tha ik dafe
+    {
+      chord: ["G#2", "D#3", "G#3", "B3"],
+      melody: [["G#4", 1.5], ["G#4", 0.5], ["A4", 0.5], ["B4", 0.5], ["C#5", 0.5], ["B4", 0.5]]
     },
     {
-      chord: ["D3", "A3", "D4", "F4"],
-      melody: [["F4", 0.5], ["G4", 0.5], ["A4", 1.0], ["G4", 0.5], ["F4", 0.5], ["E4", 1.0]]
+      chord: ["A2", "E3", "A3", "C#4"],
+      melody: [["A4", 0.5], ["G#4", 1.0], ["G#4", 0.5], ["A4", 0.5], ["B4", 0.5], ["A4", 0.5], ["G#4", 0.5]]
     },
     {
-      chord: ["A3", "E4", "A4", "C5"],
-      melody: [["E4", 2.5], ["A4", 1.5]]
+      chord: ["B2", "F#3", "B3", "D#4"],
+      melody: [["F#4", 0.5], ["E4", 0.5], ["F#4", 1.0], ["E4", 2.0]]
+    },
+    // Soft outro resolution
+    {
+      chord: ["C#3", "G#3", "C#4", "E4"],
+      melody: [["G#4", 1.0], ["B4", 1.0], ["C#5", 1.0], ["B4", 1.0]]
+    },
+    {
+      chord: ["E3", "B3", "E4", "G#4"],
+      melody: [["A4", 1.0], ["G#4", 1.5], ["E4", 1.5]]
     }
   ]
 };
@@ -416,18 +407,18 @@ class RomanticBollywoodSoundEngine {
   private scheduleLookahead() {
     if (!this.isMusicPlaying || !this.ctx || this.ctx.state !== "running") return;
 
-    const beatSec = 60 / KAUN_TUJHE_ARRANGEMENT.bpm;
+    const beatSec = 60 / KHAT_ARRANGEMENT.bpm;
     const barDurationSec = beatSec * 4;
     const lookaheadSec = 0.35;
 
     while (this.nextBarTime < this.ctx.currentTime + lookaheadSec) {
       if (!this.isMuted) {
         const bar =
-          KAUN_TUJHE_ARRANGEMENT.bars[this.barIdx % KAUN_TUJHE_ARRANGEMENT.bars.length];
+          KHAT_ARRANGEMENT.bars[this.barIdx % KHAT_ARRANGEMENT.bars.length];
         this.scheduleBar(bar, this.nextBarTime, beatSec);
       }
       this.nextBarTime += barDurationSec;
-      this.barIdx = (this.barIdx + 1) % KAUN_TUJHE_ARRANGEMENT.bars.length;
+      this.barIdx = (this.barIdx + 1) % KHAT_ARRANGEMENT.bars.length;
     }
 
     this.timer = window.setTimeout(() => {

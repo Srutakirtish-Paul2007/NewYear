@@ -44,9 +44,9 @@ export const SITE_CONFIG: GiftConfig = {
     photoOpacityInBlend: 0.62
   },
 
-  // 3B. BACKGROUND MUSIC (KAUN TUJHE — PALAK MUCHHAL)
+  // 3B. BACKGROUND MUSIC (KHAT — NAVJOT AHUJA INSTRUMENTAL)
   music: {
-    defaultSong: "kaun-tujhe",
+    defaultSong: "khat",
     customAudioUrl: "", // Optional: import an .mp3 into INFO CHANGE/ and pass it here to play the audio file directly
     customAudioTitle: ""
   },
