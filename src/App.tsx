@@ -71,7 +71,6 @@ export default function App() {
   useEffect(() => {
     soundEngine.configure({
       songId: SITE_CONFIG.music?.defaultSong ?? "kaun-tujhe",
-      autoCycle: SITE_CONFIG.music?.autoCycle ?? false,
       customAudioUrl: SITE_CONFIG.music?.customAudioUrl,
       customAudioTitle: SITE_CONFIG.music?.customAudioTitle
     });

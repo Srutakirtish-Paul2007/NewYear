@@ -8,19 +8,10 @@ export type PortraitMode = "dotted" | "blend" | "photo" | "moon";
 export type DotDensity = "fine" | "balanced" | "dreamy";
 export type DotPalette = "starlight-gold" | "rose-constellation" | "true-color-glow";
 
-export type BollywoodSongId =
-  | "kaun-tujhe"
-  | "midnight-medley"
-  | "raabta"
-  | "tum-hi-ho"
-  | "pehla-nasha"
-  | "tera-ban-jaunga"
-  | "kal-ho-naa-ho"
-  | "kesariya";
+export type BollywoodSongId = "kaun-tujhe";
 
 export interface MusicConfig {
   defaultSong: BollywoodSongId;
-  autoCycle: boolean;
   customAudioUrl?: string;
   customAudioTitle?: string;
 }

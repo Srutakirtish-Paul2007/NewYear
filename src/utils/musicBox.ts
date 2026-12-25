@@ -68,7 +68,7 @@ const KAUN_TUJHE_ARRANGEMENT: BollywoodSongArrangement = {
     // Tere dil ki galiyon se, main har roz guzarti hoon
     {
       chord: ["F3", "C4", "F4", "A4"],
-      melody: [["G4", 0.5], ["A4", 0.5], ["B4", 0.5], ["A4", 0.5], ["G4", 0.5], ["F4", 0.5], ["E4", 1.0]]
+      melody: [["D4", 0.5], ["E4", 0.5], ["F4", 0.5], ["G4", 0.5], ["F4", 0.5], ["E4", 0.5], ["D4", 0.5], ["E4", 0.5]]
     },
     {
       chord: ["E3", "B3", "E4", "G4"],
@@ -107,7 +107,7 @@ const KAUN_TUJHE_ARRANGEMENT: BollywoodSongArrangement = {
     },
     {
       chord: ["A3", "E4", "A4", "C5"],
-      melody: [["B4", 0.5], ["B4", 0.5], ["G4", 0.5], ["A4", 2.5]]
+      melody: [["B4", 0.5], ["A4", 0.5], ["G4", 0.5], ["A4", 2.5]]
     },
     // Post-chorus legato bridge
     {
@@ -152,7 +152,6 @@ class RomanticBollywoodSoundEngine {
 
   public configure(opts: {
     songId?: BollywoodSongId;
-    autoCycle?: boolean;
     customAudioUrl?: string;
     customAudioTitle?: string;
   }) {

@@ -44,11 +44,10 @@ export const SITE_CONFIG: GiftConfig = {
     photoOpacityInBlend: 0.62
   },
 
-  // 3B. HINDI BOLLYWOOD ROMANTIC BACKGROUND MUSIC
+  // 3B. BACKGROUND MUSIC (KAUN TUJHE — PALAK MUCHHAL)
   music: {
-    defaultSong: "kaun-tujhe", // "kaun-tujhe" (Palak Muchhal) | "midnight-medley" | "raabta" | "tum-hi-ho" | "pehla-nasha" | "tera-ban-jaunga" | "kal-ho-naa-ho" | "kesariya"
-    autoCycle: false, // Set true to cycle through the full Bollywood romantic playlist
-    customAudioUrl: "", // Optional: import Palak Muchhal's .mp3 into INFO CHANGE/ and pass it here to play the original vocal track
+    defaultSong: "kaun-tujhe",
+    customAudioUrl: "", // Optional: import an .mp3 into INFO CHANGE/ and pass it here to play the audio file directly
     customAudioTitle: ""
   },
 
