@@ -66,12 +66,18 @@ async function getVisionModels() {
 }
 
 function parseFocusRatio(photoFocus: string): { fx: number; fy: number } {
-  const f = photoFocus.toLowerCase();
-  const fx = f.includes("left") ? 0.2 : f.includes("right") ? 0.8 : 0.5;
-  let fy = 0.5;
-  if (f.includes("top")) fy = 0.12;
-  else if (f.includes("25%")) fy = 0.25;
-  else if (f.includes("bottom")) fy = 0.85;
+  const tokens = photoFocus.toLowerCase().trim().split(/\s+/);
+  const parseToken = (tok: string | undefined, fallback: number): number => {
+    if (!tok) return fallback;
+    if (tok === "left" || tok === "top") return 0.12;
+    if (tok === "right" || tok === "bottom") return 0.85;
+    if (tok === "center") return 0.5;
+    const pct = /^(\d+(?:\.\d+)?)%$/.exec(tok);
+    if (pct) return Math.max(0, Math.min(1, Number(pct[1]) / 100));
+    return fallback;
+  };
+  const fx = parseToken(tokens[0], 0.5);
+  const fy = parseToken(tokens[1] ?? tokens[0], 0.5);
   return { fx, fy };
 }
 

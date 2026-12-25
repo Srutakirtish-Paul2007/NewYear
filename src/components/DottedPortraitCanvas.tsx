@@ -38,25 +38,23 @@ export function DottedPortraitCanvas({
 
   const activeMode = dotted.mode;
 
-  // Keep dot geometry synced cleanly across phone rotation & window resizing
+  // Keep dot geometry synced cleanly across frame changes (arch/polaroid/circle), rotation & resizing
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
     let timer = 0;
     const updateSize = () => {
       const rect = container.getBoundingClientRect();
-      const nw = Math.max(220, Math.round(rect.width || 340));
-      const nh = Math.max(240, Math.round(rect.height || 420));
-      setBoxSize((prev) =>
-        Math.abs(prev.w - nw) > 6 || Math.abs(prev.h - nh) > 6 ? { w: nw, h: nh } : prev
-      );
+      const nw = Math.max(200, Math.round(rect.width || 340));
+      const nh = Math.max(200, Math.round(rect.height || 420));
+      setBoxSize((prev) => (prev.w !== nw || prev.h !== nh ? { w: nw, h: nh } : prev));
     };
     updateSize();
 
     if (typeof ResizeObserver === "function") {
       const ro = new ResizeObserver(() => {
         window.clearTimeout(timer);
-        timer = window.setTimeout(updateSize, 120);
+        timer = window.setTimeout(updateSize, 50);
       });
       ro.observe(container);
       return () => {
@@ -145,24 +143,31 @@ export function DottedPortraitCanvas({
 
     let rafId = 0;
 
-    const resize = () => {
+    const syncCanvasSize = () => {
       const rect = container.getBoundingClientRect();
       const dpr = Math.min(2, window.devicePixelRatio || 1);
-      const w = Math.max(260, Math.round(rect.width || 340));
-      const h = Math.max(300, Math.round(rect.height || 420));
-      canvas.width = w * dpr;
-      canvas.height = h * dpr;
+      const w = Math.max(200, Math.round(rect.width || boxSize.w || 340));
+      const h = Math.max(200, Math.round(rect.height || boxSize.h || 420));
+      const targetW = Math.round(w * dpr);
+      const targetH = Math.round(h * dpr);
+      if (canvas.width !== targetW || canvas.height !== targetH) {
+        canvas.width = targetW;
+        canvas.height = targetH;
+      }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { w, h };
     };
 
-    resize();
-    window.addEventListener("resize", resize);
+    syncCanvasSize();
+    window.addEventListener("resize", syncCanvasSize);
 
     const render = () => {
-      const rect = container.getBoundingClientRect();
-      const w = rect.width || 340;
-      const h = rect.height || 420;
-      ctx.clearRect(0, 0, w, h);
+      syncCanvasSize();
+      // Always clear the entire backing bitmap so changing frame aspect ratios leaves zero ghost dots
+      ctx.save();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.restore();
 
       const pointer = pointerRef.current;
       const particles = particlesRef.current;
@@ -215,9 +220,9 @@ export function DottedPortraitCanvas({
     rafId = requestAnimationFrame(render);
     return () => {
       cancelAnimationFrame(rafId);
-      window.removeEventListener("resize", resize);
+      window.removeEventListener("resize", syncCanvasSize);
     };
-  }, [activeMode, dotted.interactiveRipple]);
+  }, [activeMode, dotted.interactiveRipple, boxSize]);
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     const rect = containerRef.current?.getBoundingClientRect();

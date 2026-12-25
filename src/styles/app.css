@@ -729,6 +729,8 @@ body[data-layout="centered"] .hero-cta-row {
   width: 100%;
   aspect-ratio: 4 / 5;
   overflow: hidden;
+  isolation: isolate;
+  transform: translateZ(0);
   background: radial-gradient(circle at 50% 38%, rgba(var(--accent-rgb), 0.14), rgba(8, 7, 17, 0.96));
 }
 
