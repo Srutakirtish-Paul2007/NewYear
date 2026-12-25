@@ -46,8 +46,8 @@ export const SITE_CONFIG: GiftConfig = {
 
   // 3B. HINDI BOLLYWOOD ROMANTIC BACKGROUND MUSIC
   music: {
-    defaultSong: "raabta", // "raabta" | "tum-hi-ho" | "pehla-nasha" | "tera-ban-jaunga" | "kal-ho-naa-ho" | "kesariya"
-    autoCycle: true, // Smoothly transitions through the Bollywood romantic playlist after each song
+    defaultSong: "midnight-medley", // "midnight-medley" (Soothing Mix) | "raabta" | "tum-hi-ho" | "pehla-nasha" | "tera-ban-jaunga" | "kal-ho-naa-ho" | "kesariya"
+    autoCycle: true, // Smoothly transitions through the Bollywood romantic playlist
     customAudioUrl: "", // Optional: import an .mp3 into INFO CHANGE/ and pass it here to play your own song file
     customAudioTitle: ""
   },

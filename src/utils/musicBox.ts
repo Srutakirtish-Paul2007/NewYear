@@ -48,11 +48,96 @@ function noteToFreq(note: string): number {
 
 const BOLLYWOOD_ARRANGEMENTS: BollywoodSongArrangement[] = [
   {
+    id: "midnight-medley",
+    title: "Midnight Medley",
+    subtitle: "Tum Hi Ho • Raabta • Pehla Nasha • Kal Ho Naa Ho",
+    mood: "Soothing mix",
+    bpm: 65,
+    bars: [
+      // Part 1: Tum Hi Ho (soft felt-piano intro + soulful chorus)
+      {
+        chord: ["F3", "Ab3", "C4", "Eb4"],
+        melody: [["F4", 1], ["Ab4", 1], ["C5", 1], ["Ab4", 1]]
+      },
+      {
+        chord: ["Db3", "F3", "Ab3", "C4"],
+        melody: [["Db4", 1], ["F4", 1], ["Ab4", 1], ["F4", 1]]
+      },
+      {
+        chord: ["F3", "Ab3", "C4", "Eb4"],
+        melody: [["C5", 0.75], ["C5", 0.25], ["Db5", 0.5], ["C5", 0.5], ["Bb4", 1.5], ["-", 0.5]]
+      },
+      {
+        chord: ["Bb2", "F3", "Ab3", "Db4"],
+        melody: [["Bb4", 0.5], ["C5", 0.5], ["Bb4", 0.5], ["Ab4", 1.5], ["Ab4", 0.5], ["Bb4", 0.5]]
+      },
+      {
+        chord: ["Eb3", "G3", "Bb3", "Eb4"],
+        melody: [["C5", 0.5], ["Bb4", 0.5], ["Ab4", 0.5], ["G4", 0.5], ["F4", 2.0]]
+      },
+      {
+        chord: ["C3", "G3", "Bb3", "E4"],
+        melody: [["-", 1.0], ["G4", 1.0], ["A4", 2.0]]
+      },
+      // Part 2: Raabta (dreamy destiny phrase)
+      {
+        chord: ["F3", "C4", "F4", "A4"],
+        melody: [["A4", 0.5], ["A4", 0.5], ["A4", 0.5], ["Bb4", 0.5], ["A4", 1.0], ["G4", 1.0]]
+      },
+      {
+        chord: ["D3", "A3", "D4", "F4"],
+        melody: [["G4", 0.5], ["G4", 0.5], ["A4", 0.5], ["G4", 0.5], ["F4", 0.5], ["E4", 0.5], ["F4", 1.0]]
+      },
+      {
+        chord: ["Bb2", "F3", "Bb3", "D4"],
+        melody: [["F4", 0.5], ["G4", 0.5], ["A4", 1.0], ["A4", 0.5], ["Bb4", 0.5], ["A4", 0.5], ["G4", 0.5]]
+      },
+      {
+        chord: ["F3", "C4", "F4", "A4"],
+        melody: [["F4", 0.5], ["G4", 0.5], ["A4", 0.5], ["Bb4", 0.5], ["A4", 0.5], ["G4", 0.5], ["F4", 1.0]]
+      },
+      // Part 3: Pehla Nasha (floating slow-motion romance)
+      {
+        chord: ["F3", "C4", "F4", "A4"],
+        melody: [["F4", 0.5], ["G4", 0.5], ["A4", 0.5], ["C5", 1.5], ["C5", 0.5], ["D5", 0.5]]
+      },
+      {
+        chord: ["D3", "A3", "D4", "F4"],
+        melody: [["C5", 0.5], ["A4", 1.5], ["A4", 0.5], ["Bb4", 0.5], ["C5", 0.5], ["A4", 0.5]]
+      },
+      {
+        chord: ["G3", "Bb3", "D4", "G4"],
+        melody: [["G4", 0.5], ["A4", 0.5], ["Bb4", 0.5], ["A4", 0.5], ["G4", 2.0]]
+      },
+      {
+        chord: ["C3", "G3", "C4", "E4"],
+        melody: [["F4", 0.5], ["G4", 0.5], ["A4", 0.5], ["F4", 1.5], ["-", 1.0]]
+      },
+      // Part 4: Kal Ho Naa Ho (tender midnight outro)
+      {
+        chord: ["C3", "G3", "C4", "E4"],
+        melody: [["C5", 0.5], ["B4", 0.5], ["C5", 1.0], ["G4", 1.0], ["-", 1.0]]
+      },
+      {
+        chord: ["F3", "A3", "C4", "E4"],
+        melody: [["G4", 0.5], ["A4", 0.5], ["B4", 0.5], ["C5", 0.5], ["D5", 0.5], ["C5", 0.5], ["B4", 1.0]]
+      },
+      {
+        chord: ["G3", "B3", "D4", "G4"],
+        melody: [["A4", 0.5], ["G4", 1.0], ["G4", 0.5], ["A4", 0.5], ["G4", 0.5], ["F4", 0.5], ["E4", 0.5]]
+      },
+      {
+        chord: ["C3", "G3", "C4", "E4"],
+        melody: [["D4", 1.0], ["C4", 2.0], ["-", 1.0]]
+      }
+    ]
+  },
+  {
     id: "raabta",
     title: "Raabta",
     subtitle: "Kehte Hain Khuda Ne • Agent Vinod",
     mood: "Written in the stars",
-    bpm: 90,
+    bpm: 70,
     bars: [
       {
         chord: ["F3", "C4", "F4", "A4"],
@@ -115,9 +200,9 @@ const BOLLYWOOD_ARRANGEMENTS: BollywoodSongArrangement[] = [
   {
     id: "tum-hi-ho",
     title: "Tum Hi Ho",
-    subtitle: "Aashiqui 2 • Soulful Piano & Flute",
+    subtitle: "Aashiqui 2 • Soft Felt Piano",
     mood: "Deep devotion",
-    bpm: 86,
+    bpm: 64,
     bars: [
       {
         chord: ["F3", "Ab3", "C4", "F4"],
@@ -182,7 +267,7 @@ const BOLLYWOOD_ARRANGEMENTS: BollywoodSongArrangement[] = [
     title: "Pehla Nasha",
     subtitle: "Jo Jeeta Wohi Sikandar • Dreamy Classic",
     mood: "First blush",
-    bpm: 90,
+    bpm: 68,
     bars: [
       {
         chord: ["F3", "C4", "F4", "A4"],
@@ -227,7 +312,7 @@ const BOLLYWOOD_ARRANGEMENTS: BollywoodSongArrangement[] = [
     title: "Tera Ban Jaunga",
     subtitle: "Kabir Singh • Romantic Promise",
     mood: "Forever yours",
-    bpm: 92,
+    bpm: 70,
     bars: [
       {
         chord: ["G3", "B3", "D4", "G4"],
@@ -272,7 +357,7 @@ const BOLLYWOOD_ARRANGEMENTS: BollywoodSongArrangement[] = [
     title: "Kal Ho Naa Ho",
     subtitle: "Heartfelt Midnight Piano Theme",
     mood: "Cherish every moment",
-    bpm: 88,
+    bpm: 66,
     bars: [
       {
         chord: ["C3", "G3", "C4", "E4"],
@@ -319,9 +404,9 @@ const BOLLYWOOD_ARRANGEMENTS: BollywoodSongArrangement[] = [
   {
     id: "kesariya",
     title: "Kesariya",
-    subtitle: "Brahmastra • Warm Love Anthem",
+    subtitle: "Brahmastra • Soft Acoustic",
     mood: "Golden glow",
-    bpm: 94,
+    bpm: 72,
     bars: [
       {
         chord: ["C3", "G3", "C4", "E4"],
@@ -359,12 +444,14 @@ export const BOLLYWOOD_SONGS: BollywoodSongMeta[] = BOLLYWOOD_ARRANGEMENTS.map(
   ({ id, title, subtitle, mood }) => ({ id, title, subtitle, mood })
 );
 
-const BLUSH_SCALE = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1174.66];
+const BLUSH_SCALE = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5];
 
 class RomanticBollywoodSoundEngine {
   private ctx: AudioContext | null = null;
   private masterGain: GainNode | null = null;
   private musicBus: GainNode | null = null;
+  private musicWarmFilter: BiquadFilterNode | null = null;
+  private musicReverbSend: GainNode | null = null;
   private reverbBus: GainNode | null = null;
   private noiseBuffer: AudioBuffer | null = null;
   private timer: number | null = null;
@@ -481,20 +568,23 @@ class RomanticBollywoodSoundEngine {
       this.masterGain.gain.value = this.isMuted ? 0 : 0.85;
       this.masterGain.connect(this.ctx.destination);
 
-      this.musicBus = this.ctx.createGain();
-      this.musicBus.gain.value = 1;
-      this.musicBus.connect(this.masterGain);
+      // Warm felt-piano lowpass bus so background music stays cozy & never shrill
+      this.musicWarmFilter = this.ctx.createBiquadFilter();
+      this.musicWarmFilter.type = "lowpass";
+      this.musicWarmFilter.frequency.value = 1250;
+      this.musicWarmFilter.Q.value = 0.5;
+      this.musicWarmFilter.connect(this.masterGain);
 
-      // Spacious delay/echo bus for dreamy night-sky ambiance
-      const delay = this.ctx.createDelay(1.0);
-      delay.delayTime.value = 0.34;
+      // Dark, cozy hall reverb for soft romantic ambiance
+      const delay = this.ctx.createDelay(1.2);
+      delay.delayTime.value = 0.42;
       const feedback = this.ctx.createGain();
-      feedback.gain.value = 0.28;
+      feedback.gain.value = 0.34;
       const wetFilter = this.ctx.createBiquadFilter();
       wetFilter.type = "lowpass";
-      wetFilter.frequency.value = 2100;
+      wetFilter.frequency.value = 920;
       const wetGain = this.ctx.createGain();
-      wetGain.gain.value = 0.32;
+      wetGain.gain.value = 0.38;
 
       this.reverbBus = this.ctx.createGain();
       this.reverbBus.connect(delay);
@@ -503,6 +593,8 @@ class RomanticBollywoodSoundEngine {
       feedback.connect(delay);
       wetFilter.connect(wetGain);
       wetGain.connect(this.masterGain);
+
+      this.connectNewMusicBus();
 
       // Pre-build noise buffer for soft firework crackle
       const len = Math.floor(this.ctx.sampleRate * 0.65);
@@ -520,29 +612,45 @@ class RomanticBollywoodSoundEngine {
     return this.ctx;
   }
 
+  private connectNewMusicBus() {
+    if (!this.ctx || !this.musicWarmFilter) return;
+    const now = this.ctx.currentTime;
+    const bus = this.ctx.createGain();
+    bus.gain.setValueAtTime(1, now);
+    bus.connect(this.musicWarmFilter);
+
+    if (this.reverbBus) {
+      const send = this.ctx.createGain();
+      send.gain.setValueAtTime(0.45, now);
+      bus.connect(send);
+      send.connect(this.reverbBus);
+      this.musicReverbSend = send;
+    }
+    this.musicBus = bus;
+  }
+
   /**
-   * Swap the musicBus node with a short fade-out so pausing or switching songs
-   * cleanly silences any already-scheduled bar arpeggios without cutting off SFX.
+   * Swap the musicBus node with a soft fade-out so pausing or switching songs
+   * cleanly silences any already-scheduled bar chords without cutting off SFX.
    */
   private resetMusicBus() {
-    if (!this.ctx || !this.masterGain) return;
+    if (!this.ctx || !this.musicWarmFilter) return;
     const prev = this.musicBus;
+    const prevSend = this.musicReverbSend;
     const now = this.ctx.currentTime;
     if (prev) {
       prev.gain.setValueAtTime(prev.gain.value, now);
-      prev.gain.linearRampToValueAtTime(0.0001, now + 0.04);
+      prev.gain.linearRampToValueAtTime(0.0001, now + 0.06);
       window.setTimeout(() => {
         try {
           prev.disconnect();
+          prevSend?.disconnect();
         } catch {
           // ignore already-disconnected node
         }
-      }, 60);
+      }, 90);
     }
-    const nextBus = this.ctx.createGain();
-    nextBus.gain.setValueAtTime(1, now);
-    nextBus.connect(this.masterGain);
-    this.musicBus = nextBus;
+    this.connectNewMusicBus();
   }
 
   private clearMusicTimer() {
@@ -586,7 +694,7 @@ class RomanticBollywoodSoundEngine {
   public setMuted(muted: boolean): boolean {
     this.isMuted = muted;
     if (this.masterGain && this.ctx) {
-      this.masterGain.gain.setTargetAtTime(muted ? 0 : 0.85, this.ctx.currentTime, 0.05);
+      this.masterGain.gain.setTargetAtTime(muted ? 0 : 0.85, this.ctx.currentTime, 0.06);
     }
     if (this.customAudioEl) {
       this.customAudioEl.muted = muted;
@@ -598,127 +706,93 @@ class RomanticBollywoodSoundEngine {
     return this.setMuted(!this.isMuted);
   }
 
+  /**
+   * Warm pure-sine ambient pad with slow breathing swell so harmony feels like a soft cloud.
+   */
   private playVelvetPad(freqs: number[], durationSec: number) {
     if (!this.ctx || !this.musicBus || this.isMuted) return;
     const now = this.ctx.currentTime;
-    const filter = this.ctx.createBiquadFilter();
-    filter.type = "lowpass";
-    filter.frequency.setValueAtTime(760, now);
 
     const padGain = this.ctx.createGain();
     padGain.gain.setValueAtTime(0.0001, now);
-    padGain.gain.linearRampToValueAtTime(0.024, now + Math.min(0.6, durationSec * 0.22));
-    padGain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec + 0.3);
-
-    filter.connect(padGain);
+    padGain.gain.linearRampToValueAtTime(0.017, now + Math.min(1.2, durationSec * 0.35));
+    padGain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec + 0.6);
     padGain.connect(this.musicBus);
 
     for (const freq of freqs) {
       const osc = this.ctx.createOscillator();
-      osc.type = "triangle";
+      osc.type = "sine";
       osc.frequency.setValueAtTime(freq, now);
-      osc.connect(filter);
+      osc.connect(padGain);
       osc.start(now);
-      osc.stop(now + durationSec + 0.35);
+      osc.stop(now + durationSec + 0.65);
     }
   }
 
-  private playSantoorArpNote(freq: number, startTime: number, duration = 0.85) {
+  /**
+   * Sparse, slow floating harp/piano accompaniment note (1 per beat, soft attack).
+   */
+  private playFloatingChordNote(freq: number, startTime: number, duration = 1.9) {
     if (!this.ctx || !this.musicBus || this.isMuted) return;
     const osc = this.ctx.createOscillator();
-    const filter = this.ctx.createBiquadFilter();
     const gain = this.ctx.createGain();
 
-    osc.type = "triangle";
+    osc.type = "sine";
     osc.frequency.setValueAtTime(freq, startTime);
 
-    filter.type = "lowpass";
-    filter.frequency.setValueAtTime(1450, startTime);
-
     gain.gain.setValueAtTime(0.0001, startTime);
-    gain.gain.linearRampToValueAtTime(0.02, startTime + 0.015);
+    gain.gain.linearRampToValueAtTime(0.014, startTime + 0.055);
     gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
 
-    osc.connect(filter);
-    filter.connect(gain);
+    osc.connect(gain);
     gain.connect(this.musicBus);
 
     osc.start(startTime);
-    osc.stop(startTime + duration + 0.05);
+    osc.stop(startTime + duration + 0.06);
   }
 
-  private playBollywoodLead(freq: number, durationSec: number, useVibrato: boolean) {
+  /**
+   * Soothing felt-piano / warm acoustic key voice:
+   * soft pillowy attack (no ping/click), pure sine warmth + subtle octave body.
+   */
+  private playSoothingFeltNote(freq: number, durationSec: number) {
     if (!this.ctx || !this.musicBus || this.isMuted) return;
     const now = this.ctx.currentTime;
-    const release = Math.max(0.35, durationSec * 1.18);
+    const release = Math.max(0.95, durationSec * 1.45);
 
     const oscMain = this.ctx.createOscillator();
-    const oscWarm = this.ctx.createOscillator();
-    const oscHarmonic = this.ctx.createOscillator();
-
-    const warmGain = this.ctx.createGain();
-    const harmGain = this.ctx.createGain();
-    const filter = this.ctx.createBiquadFilter();
-    const env = this.ctx.createGain();
+    const envMain = this.ctx.createGain();
 
     oscMain.type = "sine";
     oscMain.frequency.setValueAtTime(freq, now);
 
-    oscWarm.type = "triangle";
-    oscWarm.frequency.setValueAtTime(freq, now);
-    warmGain.gain.setValueAtTime(0.32, now);
+    envMain.gain.setValueAtTime(0.0001, now);
+    envMain.gain.linearRampToValueAtTime(0.044, now + 0.048);
+    envMain.gain.exponentialRampToValueAtTime(0.0001, now + release);
 
-    oscHarmonic.type = "sine";
-    oscHarmonic.frequency.setValueAtTime(freq * 2, now);
-    harmGain.gain.setValueAtTime(0.11, now);
-
-    filter.type = "lowpass";
-    filter.frequency.setValueAtTime(2400, now);
-
-    // Subtle expressive Bansuri/vocal vibrato on held romantic notes
-    let lfo: OscillatorNode | null = null;
-    if (useVibrato) {
-      lfo = this.ctx.createOscillator();
-      const lfoGain = this.ctx.createGain();
-      lfo.frequency.setValueAtTime(4.6, now);
-      lfoGain.gain.setValueAtTime(3.2, now);
-      lfo.connect(lfoGain);
-      lfoGain.connect(oscMain.frequency);
-      lfoGain.connect(oscWarm.frequency);
-      lfo.start(now);
-      lfo.stop(now + release + 0.05);
-    }
-
-    env.gain.setValueAtTime(0.0001, now);
-    env.gain.linearRampToValueAtTime(0.058, now + 0.028);
-    env.gain.exponentialRampToValueAtTime(0.0001, now + release);
-
-    oscMain.connect(filter);
-    oscWarm.connect(warmGain);
-    warmGain.connect(filter);
-    oscHarmonic.connect(harmGain);
-    harmGain.connect(filter);
-
-    filter.connect(env);
-    env.connect(this.musicBus);
-
-    // Soft echo send routed via musicBus-independent reverb only when active
-    if (this.reverbBus) {
-      const echoSend = this.ctx.createGain();
-      echoSend.gain.setValueAtTime(0.55, now);
-      env.connect(echoSend);
-      echoSend.connect(this.reverbBus);
-    }
+    oscMain.connect(envMain);
+    envMain.connect(this.musicBus);
 
     oscMain.start(now);
-    oscWarm.start(now);
-    oscHarmonic.start(now);
-    oscMain.stop(now + release + 0.06);
-    oscWarm.stop(now + release + 0.06);
-    oscHarmonic.stop(now + release + 0.06);
+    oscMain.stop(now + release + 0.08);
+
+    // Subtle warm sub-octave body for acoustic felt-piano richness
+    if (freq >= 250) {
+      const oscBody = this.ctx.createOscillator();
+      const envBody = this.ctx.createGain();
+      oscBody.type = "sine";
+      oscBody.frequency.setValueAtTime(freq * 0.5, now);
+      envBody.gain.setValueAtTime(0.0001, now);
+      envBody.gain.linearRampToValueAtTime(0.009, now + 0.06);
+      envBody.gain.exponentialRampToValueAtTime(0.0001, now + Math.min(1.4, release * 0.8));
+      oscBody.connect(envBody);
+      envBody.connect(this.musicBus);
+      oscBody.start(now);
+      oscBody.stop(now + Math.min(1.45, release * 0.85));
+    }
   }
 
-  private playHarpBellNote(freq: number, peak = 0.038, duration = 2.0, shimmer = false) {
+  private playHarpBellNote(freq: number, peak = 0.032, duration = 1.9, shimmer = false) {
     if (!this.ctx || !this.masterGain || this.isMuted) return;
     const now = this.ctx.currentTime;
 
@@ -731,11 +805,11 @@ class RomanticBollywoodSoundEngine {
     osc.frequency.setValueAtTime(freq, now);
 
     overtone.type = "sine";
-    overtone.frequency.setValueAtTime(freq * (shimmer ? 3 : 2), now);
-    overGain.gain.setValueAtTime(shimmer ? 0.22 : 0.12, now);
+    overtone.frequency.setValueAtTime(freq * 2, now);
+    overGain.gain.setValueAtTime(shimmer ? 0.1 : 0.06, now);
 
     gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.linearRampToValueAtTime(peak, now + 0.025);
+    gain.gain.linearRampToValueAtTime(peak, now + 0.035);
     gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
 
     osc.connect(gain);
@@ -756,12 +830,10 @@ class RomanticBollywoodSoundEngine {
     const chordFreqs = bar.chord.map(noteToFreq);
     this.playVelvetPad(chordFreqs, beatSec * 4);
 
-    // Gentle 8-step romantic guitar/santoor broken-chord pattern: 0-1-2-3-2-1-2-3
-    const pattern = [0, 1, 2, 3, 2, 1, 2, 3];
+    // Slow, soothing 4-beat floating accompaniment (one gentle note per beat)
     const now = this.ctx.currentTime;
-    pattern.forEach((chordToneIdx, step) => {
-      const freq = chordFreqs[chordToneIdx] * (step >= 3 ? 2 : 1);
-      this.playSantoorArpNote(freq, now + step * 0.5 * beatSec, beatSec * 1.45);
+    chordFreqs.forEach((freq, beatIdx) => {
+      this.playFloatingChordNote(freq, now + beatIdx * beatSec, beatSec * 2.1);
     });
   }
 
@@ -772,14 +844,14 @@ class RomanticBollywoodSoundEngine {
     const beatSec = 60 / song.bpm;
     const bar = song.bars[this.barIdx % song.bars.length];
     const [noteName, beats] = bar.melody[this.noteIdx];
-    const stepMs = Math.max(80, Math.round(beats * beatSec * 1000));
+    const stepMs = Math.max(100, Math.round(beats * beatSec * 1000));
 
     if (!this.isMuted && this.ctx && this.ctx.state === "running") {
       if (this.noteIdx === 0) {
         this.triggerBarAccompaniment(bar, beatSec);
       }
       if (noteName !== "-") {
-        this.playBollywoodLead(noteToFreq(noteName), beats * beatSec, beats >= 1.0);
+        this.playSoothingFeltNote(noteToFreq(noteName), beats * beatSec);
       }
     }
 
@@ -790,7 +862,6 @@ class RomanticBollywoodSoundEngine {
       if (this.barIdx >= song.bars.length) {
         this.barIdx = 0;
         this.cycleCount += 1;
-        // After 2 heartfelt loops, smoothly transition to the next Hindi Bollywood romantic song
         if (this.autoCycle && this.cycleCount >= 2) {
           this.cycleCount = 0;
           this.songIndex = (this.songIndex + 1) % BOLLYWOOD_ARRANGEMENTS.length;
@@ -865,20 +936,20 @@ class RomanticBollywoodSoundEngine {
     const ctx = this.ensureContext();
     if (!ctx || this.isMuted) return;
     const base = BLUSH_SCALE[stepIndex % BLUSH_SCALE.length];
-    this.playHarpBellNote(base, 0.048, 1.4, true);
+    this.playHarpBellNote(base, 0.036, 1.4, true);
     window.setTimeout(() => {
-      this.playHarpBellNote(base * 1.5, 0.024, 1.2, true);
-    }, 90);
+      this.playHarpBellNote(base * 1.5, 0.018, 1.2, false);
+    }, 95);
   }
 
   public playGrandCelebration() {
     const ctx = this.ensureContext();
     if (!ctx || this.isMuted) return;
-    const fanfare = [523.25, 659.25, 783.99, 987.77, 1046.5, 1318.51, 1567.98];
+    const fanfare = [523.25, 659.25, 783.99, 987.77, 1046.5, 1318.51];
     fanfare.forEach((freq, i) => {
       window.setTimeout(() => {
-        this.playHarpBellNote(freq, 0.045, 2.5, i >= 4);
-      }, i * 85);
+        this.playHarpBellNote(freq, 0.036, 2.3, i >= 3);
+      }, i * 95);
     });
   }
 
@@ -903,7 +974,6 @@ class RomanticBollywoodSoundEngine {
     if (!this.ctx || !this.masterGain || this.isMuted) return;
     const now = this.ctx.currentTime;
 
-    // 1. Warm celebration thump
     const bass = this.ctx.createOscillator();
     const bassGain = this.ctx.createGain();
     bass.type = "sine";
@@ -916,7 +986,6 @@ class RomanticBollywoodSoundEngine {
     bass.start(now);
     bass.stop(now + 0.35);
 
-    // 2. Soft firework sparkle crackle
     if (this.noiseBuffer) {
       const noise = this.ctx.createBufferSource();
       noise.buffer = this.noiseBuffer;
@@ -925,7 +994,7 @@ class RomanticBollywoodSoundEngine {
       filter.frequency.setValueAtTime(isHeart ? 2400 : 1800, now);
       filter.Q.value = 0.8;
       const nGain = this.ctx.createGain();
-      nGain.gain.setValueAtTime(0.038, now);
+      nGain.gain.setValueAtTime(0.036, now);
       nGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
       noise.connect(filter);
       filter.connect(nGain);
@@ -935,27 +1004,26 @@ class RomanticBollywoodSoundEngine {
       noise.stop(now + 0.5);
     }
 
-    // 3. Romantic New Year bell shimmer on burst
-    const sparkleNotes = isHeart ? [1046.5, 1318.51, 1567.98] : [1174.66, 1567.98];
+    const sparkleNotes = isHeart ? [783.99, 987.77, 1174.66] : [880.0, 1174.66];
     sparkleNotes.forEach((f, idx) => {
       window.setTimeout(() => {
-        this.playHarpBellNote(f, 0.02, 1.4, true);
-      }, idx * 55);
+        this.playHarpBellNote(f, 0.018, 1.3, false);
+      }, idx * 60);
     });
   }
 
   public playKeepsakeChime() {
     const ctx = this.ensureContext();
     if (!ctx || this.isMuted) return;
-    this.playHarpBellNote(659.25, 0.035, 1.4, false);
-    window.setTimeout(() => this.playHarpBellNote(987.77, 0.03, 1.6, true), 80);
+    this.playHarpBellNote(659.25, 0.03, 1.4, false);
+    window.setTimeout(() => this.playHarpBellNote(987.77, 0.025, 1.6, true), 85);
   }
 
   public playLanternRelease() {
     const ctx = this.ensureContext();
     if (!ctx || this.isMuted) return;
     [392.0, 587.33, 783.99, 987.77].forEach((freq, i) => {
-      window.setTimeout(() => this.playHarpBellNote(freq, 0.032, 2.2, true), i * 110);
+      window.setTimeout(() => this.playHarpBellNote(freq, 0.028, 2.2, true), i * 115);
     });
   }
 }

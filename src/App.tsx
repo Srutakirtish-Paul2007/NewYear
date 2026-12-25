@@ -103,7 +103,7 @@ export default function App() {
   // Configure Hindi Bollywood romantic playlist & start music on load
   useEffect(() => {
     soundEngine.configure({
-      songId: SITE_CONFIG.music?.defaultSong ?? "raabta",
+      songId: SITE_CONFIG.music?.defaultSong ?? "midnight-medley",
       autoCycle: SITE_CONFIG.music?.autoCycle ?? true,
       customAudioUrl: SITE_CONFIG.music?.customAudioUrl,
       customAudioTitle: SITE_CONFIG.music?.customAudioTitle
